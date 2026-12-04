@@ -200,6 +200,35 @@ td{padding:6px;border-bottom:1px solid var(--line)}
 .sync{color:var(--faint);font-size:12px;text-align:center;margin-top:6px}
 .kbd{display:inline-block;border:1px solid var(--line2);border-radius:5px;padding:0 6px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
 @media (max-width:420px){ .wrap{padding:12px 12px 96px} h1{font-size:20px} .led b{font-size:19px} }
+/* ---- v8 발음 탭 ---- */
+.readview{background:var(--ledbg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:18px;line-height:1.9;margin-top:10px;font-weight:600;display:none}
+.readview.on{display:block}
+.readview .sl{color:var(--amber);font-weight:800;margin:0 2px}
+.readview .sl2{color:var(--red);font-weight:800;margin:0 2px}
+.verdicts{display:grid;gap:6px;margin-top:10px}
+.verdicts div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:14px;color:var(--muted)}
+.verdicts div b{color:var(--ink)}
+.verdicts .g{border-left:4px solid var(--green)}.verdicts .y{border-left:4px solid var(--amber)}.verdicts .r{border-left:4px solid var(--red)}
+.wordgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.wordgrid div{background:var(--ledbg);border:1px solid var(--line);border-radius:10px;padding:12px 4px;text-align:center;font-size:20px;font-weight:800}
+.wordgrid div small{display:block;font-size:11.5px;font-weight:600;color:var(--faint);margin-top:2px}
+@media (max-width:420px){ .wordgrid{grid-template-columns:repeat(2,1fr)} }
+.mirror{width:100%;max-height:240px;object-fit:cover;border-radius:12px;transform:scaleX(-1);margin-top:10px;background:#000}
+.vowelcard{background:var(--ledbg);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;margin-top:10px}
+.vowelcard .vbig{font-size:64px;font-weight:800;color:var(--led);line-height:1.1;text-shadow:0 0 18px rgba(255,179,71,.35)}
+.vowelcard .vhow{font-size:15px;color:var(--ink);margin-top:6px;line-height:1.5}
+.vowelcard .vword{font-size:14px;color:var(--muted);margin-top:4px}
+.quiz{background:var(--ledbg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;text-align:center}
+.quiz .qw{font-size:30px;font-weight:800}
+.quiz .qopts{display:grid;gap:8px;margin-top:12px}
+.quiz .qopts button{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:12px;font-size:19px;font-weight:700;color:var(--ink);font-family:inherit}
+.quiz .qopts button.right{background:rgba(74,222,128,.18);border-color:var(--green)}
+.quiz .qopts button.wrong{background:rgba(240,80,110,.16);border-color:var(--red)}
+.quiz .qexp{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.55;text-align:left}
+.quiz .qexp b{color:var(--amber)}
+.tabs button{min-width:44px;padding:4px 4px}
+.why b:not(:first-child){display:inline;color:var(--ink);font-size:inherit;letter-spacing:0;margin:0}
+.micbtn{white-space:nowrap}
 </style>
 
 <div class="wrap">
@@ -209,7 +238,7 @@ td{padding:6px;border-bottom:1px solid var(--line)}
     <div class="micbar"><button class="micbtn" id="wakeBtn" title="화면 켜둠"><span class="dot"></span><span id="wakeTxt">화면 켜둠</span></button><button class="micbtn" id="micBtn"><span class="dot"></span><span id="micTxt">MIC</span></button></div>
   </div>
   <div class="vu"><i id="vuFill"></i></div>
-  <div class="chips"><span class="chip">🔥 연속 <b id="stStreak">0</b>일</span><span class="chip">루틴 <b id="stDays">0</b>회</span><span class="chip">음역 <b id="stRange">–</b></span><span class="chip">음정 게임 최고 <b id="stGame">–</b></span><span class="chip">성량 최고 <b id="stProj">–</b></span><span class="chip" id="netChip">오프라인 OK</span></div>
+  <div class="chips"><span class="chip">🔥 연속 <b id="stStreak">0</b>일</span><span class="chip">루틴 <b id="stDays">0</b>회</span><span class="chip">음역 <b id="stRange">–</b></span><span class="chip">음정 게임 최고 <b id="stGame">–</b></span><span class="chip">성량 최고 <b id="stProj">–</b></span><span class="chip">낭독 점수 <b id="stClar">–</b></span><span class="chip" id="netChip">오프라인 OK</span></div>
 
   <!-- ===== HOME / ROUTINE ===== -->
   <section class="page on" id="p-home">
@@ -222,7 +251,7 @@ td{padding:6px;border-bottom:1px solid var(--line)}
 
     <div class="rack">
       <h2>루틴 <span class="tag off" id="routineTag">시작 전</span></h2>
-      <div class="seg" id="modeSeg"><button data-mode="basic" class="on">기본 10분</button><button data-mode="sing">찬양 전 6분</button><button data-mode="talk">발표 전 3분</button><button data-mode="interview">면접 전 4분</button><button data-mode="chat">대화 전 2분</button><button data-mode="rand">랜덤 7분</button></div>
+      <div class="seg" id="modeSeg"><button data-mode="basic" class="on">기본 10분</button><button data-mode="sing">찬양 전 6분</button><button data-mode="talk">발표 전 3분</button><button data-mode="interview">면접 전 4분</button><button data-mode="chat">대화 전 2분</button><button data-mode="pron">발음 5분</button><button data-mode="rand">랜덤 7분</button></div>
       <p class="lead" id="modeLead" style="margin-top:8px"></p>
       <div class="runner" id="runner" hidden>
         <div class="big" id="rTime">0:00</div>
@@ -352,7 +381,7 @@ td{padding:6px;border-bottom:1px solid var(--line)}
 
     <div class="rack">
       <h2>말속도 측정 <span class="tag">오프라인</span></h2>
-      <p class="lead">글을 붙여 넣고 시작 → 읽기 → 멈춤. 1분당 음절 수가 나온다. 발표·설명은 280~330, 낭독·기도는 220~270이 편안하다.</p>
+      <p class="lead">글을 붙여 넣고 시작 → 읽기 → 멈춤. 1분당 음절 수가 나온다. 발표·면접은 <b>320~370</b>(뉴스 아나운서 실측 약 350), 봉독·기도는 그보다 조금 느리게. 380을 넘으면 경고.</p>
       <textarea id="spText" placeholder="읽을 글을 붙여 넣는다 (성경 구절, 발표 원고, 기도문…)"></textarea>
       <div class="btnrow"><button class="btn primary" id="spBtn">▶ 시작</button><button class="btn ghost" id="spSample">예문 넣기</button></div>
       <div class="leds"><div class="led"><small>음절</small><b id="spSyl">0</b></div><div class="led"><small>시간</small><b id="spTime">0.0s</b></div><div class="led"><small>음절/분</small><b class="big" id="spRate">–</b></div><div class="led"><small>판정</small><b id="spVerdict" style="font-size:15px">–</b></div></div>
@@ -373,7 +402,7 @@ td{padding:6px;border-bottom:1px solid var(--line)}
 
     <div class="rack">
       <h2>과장 조음 드릴 <span class="tag">오프라인</span></h2>
-      <p class="lead">펜을 앞니로 가볍게 물고 60초 읽기 → 펜 빼고 같은 문장 읽기. 차이를 녹음으로 비교.</p>
+      <p class="lead">펜을 앞니로 <b>가볍게</b> 물고 60초 읽기 → 펜 빼고 같은 문장 읽기. ㅣ·ㅐ처럼 옆으로 벌리는 모음 연습용이다. ㅏ·ㅗ는 발음 탭의 모음 열기 드릴로.</p>
       <div class="runner" id="penRun" hidden><div class="big" id="penTime">1:00</div><div class="what" id="penWhat">펜 물고 읽기</div><div class="how" id="penHow"></div></div>
       <div class="btnrow"><button class="btn primary" id="penBtn">▶ 60초 시작</button><button class="btn" id="penRec">● 비교 녹음</button></div>
       <div class="recs" id="penRecs"></div>
@@ -388,6 +417,65 @@ td{padding:6px;border-bottom:1px solid var(--line)}
       <div class="btnrow"><button class="btn primary" id="dictBtn">읽기 시작</button><span class="note" id="dictHint" style="margin:0;align-self:center"></span></div>
       <div class="diff" id="diff"></div>
       <div style="display:flex;align-items:baseline;gap:10px;margin-top:8px"><span class="score" id="score">–</span><span class="note" id="scoreNote" style="margin:0"></span></div>
+    </div>
+  </section>
+
+  <!-- ===== PRONUNCIATION (v8 upgrade) ===== -->
+  <section class="page" id="p-pron">
+    <div class="rack">
+      <h2>낭독 분석기 <span class="tag">오프라인</span></h2>
+      <p class="lead">원고를 읽으면 <b>속도 · 쉼 · 높낮이</b>를 한 번에 잰다. 기준은 실제 뉴스 아나운서 측정값: 분당 약 350음절, 4어절(약 12음절)마다 0.5초 쉼, 문장 끝 0.7초.</p>
+      <textarea id="rdText" placeholder="읽을 원고 (면접 답변, 발표 원고, 성경 봉독…)"></textarea>
+      <div class="row" style="gap:6px"><button class="btn sm" id="rdSample">예문</button><button class="btn sm" id="rdSlash">✂ 자동 끊어 읽기 표시</button><button class="btn sm ghost" id="rdFree">원고 없이 자유 말하기</button></div>
+      <div class="note" style="margin-top:4px">자동 표시는 4어절 기준의 출발점이다. 의미 덩어리(누가 / 무엇을 / 어떻게)에 맞게 "/"를 옮겨 고쳐도 된다.</div>
+      <div class="readview" id="rdView"></div>
+      <div class="btnrow"><button class="btn primary" id="rdStart">▶ 분석 시작</button><span class="note" id="rdHint" style="margin:0;align-self:center">시작을 누르고 1초 조용히 → 읽기. 다 읽고 3초 조용하면 자동 종료.</span></div>
+      <canvas class="canvas" id="rdCanvas" width="800" height="96"></canvas>
+      <div class="leds">
+        <div class="led"><small>음절/분</small><b class="big" id="rdSpm">–</b></div>
+        <div class="led"><small>쉼 횟수 · 평균</small><b id="rdPause">–</b></div>
+        <div class="led"><small>쉼 사이 음절</small><b id="rdChunk">–</b></div>
+        <div class="led"><small>높낮이 폭</small><b id="rdPitch">–</b></div>
+        <div class="led"><small>전달 점수</small><b class="big" id="rdScore">–</b></div>
+      </div>
+      <div class="verdicts" id="rdVerdicts"></div>
+      <div class="why"><b>WHY</b>발음이 똑같아도 <b>쉼과 높낮이</b>가 없으면 뭉개져 들린다. 듣는 사람은 4어절 안팎을 한 덩어리로 받아 처리하는데, 쉼 없이 20음절이 넘어가면 앞 덩어리를 정리할 틈이 없다. 높낮이 폭이 좁으면 핵심어가 안 튀어서 "무슨 말인지는 알겠는데 뭐가 중요한지 모르겠다"가 된다. 그래프의 초록 칸이 0.4~0.8초 '좋은 쉼'이다.</div>
+    </div>
+
+    <div class="rack">
+      <h2>명료도 테스트 <span class="tag net" id="clTag">인터넷 필요</span></h2>
+      <p class="lead">맥락 없는 단어 8개를 읽으면 음성인식이 받아 적고 <b>자모 단위</b>로 채점한다. 문장은 기계가 문맥으로 고쳐 적어서 뭉개도 맞게 나오지만, 단어 목록은 정직하다.</p>
+      <div class="row"><div class="seg" id="clSet"><button data-c="mix" class="on">섞어서</button><button data-c="tense">평음·된소리·거센소리</button><button data-c="vowel">모음</button><button data-c="coda">받침</button></div></div>
+      <div class="wordgrid" id="clWords"></div>
+      <div class="btnrow"><button class="btn" id="clNew">🎲 새 단어</button><button class="btn primary" id="clBtn">읽기 시작</button><button class="btn rec" id="clRec">● 녹음해서 듣기 (오프라인)</button></div>
+      <div class="recs" id="clRecs"></div>
+      <div class="note" id="clHint"></div>
+      <div class="diff" id="clDiff"></div>
+      <div class="leds"><div class="led"><small>자모 정확도</small><b class="big" id="clPct">–</b></div><div class="led"><small>약한 소리</small><b id="clWeak" style="font-size:15px">–</b></div><div class="led"><small>최고</small><b id="clBest">–</b></div></div>
+      <div class="why"><b>WHY</b>단어와 단어 사이에 0.5초씩 쉬고, 단어마다 <b>첫 자음</b>과 <b>받침</b>을 끝까지 닫는다. 빨간 자모가 반복해서 나오는 칸이 내 약점이다 — 예: 받침이 자꾸 빠지면 말끝을 흘리는 습관, 된소리·거센소리가 평음으로 들리면 숨을 덜 싣는 것.</div>
+    </div>
+
+    <div class="rack">
+      <h2>모음 열기 드릴 <span class="tag">오프라인</span></h2>
+      <p class="lead">한국어 명료도의 절반은 모음이다. 거울을 켜고 입 모양을 눈으로 확인하며 따라 한다. 소리는 앱이 박자를 쳐 준다.</p>
+      <div class="row"><div class="seg" id="vwSet"><button data-v="mono" class="on">단모음 8</button><button data-v="diph">이중모음 쪼개기</button><button data-v="round">입술 모으기</button></div><button class="btn sm" id="mirBtn">🪞 거울 켜기</button></div>
+      <video id="mirror" class="mirror" playsinline muted autoplay hidden></video>
+      <div class="vowelcard" id="vwCard"><div class="vbig" id="vwBig">ㅏ</div><div class="vhow" id="vwHow">시작을 누르면 모음이 하나씩 넘어간다.</div><div class="vword" id="vwWord"></div></div>
+      <div class="meter"><i id="vwFill"></i><div class="band" style="left:40%;width:40%"></div></div>
+      <div class="leds"><div class="led"><small>진행</small><b id="vwProg">–</b></div><div class="led"><small>소리 유지</small><b id="vwHold">–</b></div></div>
+      <div class="btnrow"><button class="btn primary" id="vwStart">▶ 시작</button><button class="btn ghost" id="vwStop">그만</button><button class="btn" id="vwRec">● 비교 녹음</button></div>
+      <div class="recs" id="vwRecs"></div>
+      <div class="why"><b>WHY</b>ㅏ·ㅓ·ㅗ는 <b>위아래</b>로, ㅣ·ㅡ는 <b>옆으로</b> 벌린다. 방향이 반대라서 볼펜 물기는 ㅣ·ㅐ 같은 옆 모음에만 효과가 있고 ㅏ·ㅗ에는 오히려 방해가 된다(KBS 신입 연수에서도 볼펜 연습은 권하지 않는다). 이중모음은 두 모음을 천천히 쪼개 냈다가 붙여야 '과자→가자', '원래→언래'로 뭉개지지 않는다.</div>
+    </div>
+
+    <div class="rack">
+      <h2>표준 발음 퀴즈 <span class="tag">오프라인</span></h2>
+      <p class="lead">헷갈리는 발음 10문제. 맞히면 <b>소리 내어 세 번</b> 읽고 다음으로. 틀린 건 오답 노트에 쌓여 다시 나온다.</p>
+      <div class="row"><div class="seg" id="pqSet"><button data-q="all" class="on">전체</button><button data-q="wrong">오답 노트만</button></div><span class="note" id="pqStat" style="margin:0"></span></div>
+      <div class="quiz" id="pqBox"><div class="qw" id="pqWord">시작을 누른다</div><div class="qopts" id="pqOpts"></div><div class="qexp" id="pqExp"></div></div>
+      <div class="leds"><div class="led"><small>문제</small><b id="pqN">0/10</b></div><div class="led"><small>정답</small><b class="big" id="pqScore">0</b></div><div class="led"><small>최고</small><b id="pqBest">–</b></div></div>
+      <div class="btnrow"><button class="btn primary" id="pqStart">▶ 10문제 시작</button><button class="btn" id="pqNext" disabled>다음 →</button></div>
+      <div class="note">발음 표기는 국립국어원 표준국어대사전 기준이며 긴소리(ː) 표시는 생략했다. "/"로 두 개가 있으면 둘 다 표준이다.</div>
     </div>
   </section>
 
@@ -438,6 +526,9 @@ td{padding:6px;border-bottom:1px solid var(--line)}
   <!-- ===== LOG ===== -->
   <section class="page" id="p-log">
     <div class="rack"><h2>출석</h2><div class="cal" id="cal"></div><div class="note" id="chLog"></div></div>
+    <div class="rack"><h2>낭독 분석</h2><table><thead><tr><th>날짜</th><th>음절/분</th><th>쉼</th><th>폭(반음)</th><th style="text-align:right">점수</th></tr></thead><tbody id="readLog"></tbody></table></div>
+    <div class="rack"><h2>명료도 테스트</h2><table><thead><tr><th>날짜</th><th>가장 약한 소리</th><th style="text-align:right">자모 정확도</th></tr></thead><tbody id="clarLog"></tbody></table></div>
+    <div class="rack"><h2>표준 발음 퀴즈</h2><table><thead><tr><th>날짜</th><th style="text-align:right">점수</th></tr></thead><tbody id="pqLog"></tbody></table></div>
     <div class="rack"><h2>성량 프로젝션</h2><table><thead><tr><th>날짜</th><th>거리</th><th style="text-align:right">점수</th></tr></thead><tbody id="projLog"></tbody></table></div>
     <div class="rack"><h2>목 상태 · s/z</h2><table><thead><tr><th>날짜</th><th>s</th><th>z</th><th style="text-align:right">비율</th></tr></thead><tbody id="szLog"></tbody></table></div>
     <div class="rack"><h2>면접 답변 채점</h2><table><thead><tr><th>날짜</th><th>질문</th><th style="text-align:right">점수 /5</th></tr></thead><tbody id="ivLog"></tbody></table></div>
@@ -455,6 +546,7 @@ td{padding:6px;border-bottom:1px solid var(--line)}
   <button data-tab="methods"><span class="ic">📖</span>훈련법</button>
   <button data-tab="sing"><span class="ic">🎵</span>노래</button>
   <button data-tab="talk"><span class="ic">🗣</span>전달</button>
+  <button data-tab="pron"><span class="ic">👄</span>발음</button>
   <button data-tab="tools"><span class="ic">🎚</span>도구</button>
   <button data-tab="log"><span class="ic">▤</span>기록</button>
 </nav>
@@ -504,7 +596,7 @@ const CHALLENGES = [
   {id:'game20', ic:'🎯', t:'음정 게임 20점 이상', d:'노래 탭 · 10라운드 30점 만점', tab:'sing'},
   {id:'range', ic:'📏', t:'음역대 테스트 기록', d:'노래 탭 · 최저·최고음을 저장', tab:'sing'},
   {id:'tt3', ic:'👅', t:'잰말놀이 3단계 통과 하나', d:'전달 탭 · 빠른 박에서 안 틀리고', tab:'talk'},
-  {id:'speed', ic:'⏱', t:'말속도 280~330 맞추기', d:'전달 탭 · 글 하나 읽고 측정', tab:'talk'},
+  {id:'speed', ic:'⏱', t:'말속도 320~370 맞추기', d:'전달 탭 · 글 하나 읽고 측정', tab:'talk'},
   {id:'hymn', ic:'🎵', t:'찬양 한 절 녹음해서 듣기', d:'도구 탭 · 녹음 → 남이 듣는 내 소리 확인', tab:'tools'},
   {id:'pray', ic:'🙏', t:'기도문 끊어읽기 설계 후 낭독', d:'전달 탭 · 쉼·강조 표시하고 녹음', tab:'talk'},
   {id:'tune', ic:'🎹', t:'튜너 초록 3초 × 3음', d:'노래 탭 · 세 가지 음에서 각각 3초 유지', tab:'sing'},
@@ -545,7 +637,7 @@ const METHODS = {
  ],
  talk:[
   {t:'자음 · 받침 · 잰말놀이', one:'느리게 정확히, 그다음 빨리', how:['"파 타 카 / 빠 따 까"를 손바닥 앞에서 바람이 느껴지게.','받침 단어를 끝소리까지: "국, 밥, 꽃, 있다, 없다".','잰말놀이는 느리게 → 정확 → 속도. 틀리면 속도 절반.'], easy:'피아노 어려운 구간을 빠르게 틀리게 열 번 치면 틀린 게 외워진다. 느리게 맞게 열 번 치면 맞는 게 외워진다. 혀도 근육이라 똑같다.', why:'조음은 근육 기억으로 배운다. 정확한 느린 반복은 옳은 회로를, 빠르고 부정확한 반복은 틀린 회로를 굳힌다. 받침 탈락은 한국어에서 가장 흔한 뭉개짐이다.', sign:'3단계(빠른 박)에서 안 틀린다. 받아쓰기 95% 이상.', miss:'틀렸는데 그냥 계속 빠르게 하기. 틀리면 무조건 속도를 반으로.', tool:'전달 › 잰말놀이'},
-  {t:'속도 · 쉼 · 문장 끝', one:'빠른 말이 아니라 쉼 없는 말이 문제', how:['문장에 /(짧게) //(길게) 표시하고 그대로 읽는다.','핵심 단어 하나만 조금 높고 길게. 나머지는 낮춘다.','문장 끝을 내려서 닫는다. 올리면 질문, 유지하면 미완성.','발표는 280~330음절/분, 낭독·기도는 220~270.'], easy:'택배를 쉬지 않고 계속 던지면 받는 사람이 떨어뜨린다. 한 상자 주고 한 박자 쉬면 다 받는다. 쉼은 내가 숨 쉬는 자리가 아니라 상대가 받아 정리하는 시간이다.', why:'듣는 사람은 단어를 모아 구 단위로 해석한다. 쉼이 없으면 처리 대기열이 넘쳐 뒤가 사라진다. 강세와 억양은 "어디가 중요한가"의 표지판이고, 문장 끝 하강은 "한 단위 끝" 신호다.', sign:'말속도 측정 280~330에 쉼 표시대로 읽힌다. 상대가 되묻지 않는다.', miss:'전부 강조하기. 다 힘주면 아무것도 안 들린다. 한 문장에 강조 하나.', tool:'전달 › 끊어읽기 설계'},
+  {t:'속도 · 쉼 · 문장 끝', one:'빠른 말이 아니라 쉼 없는 말이 문제', how:['문장에 /(짧게) //(길게) 표시하고 그대로 읽는다.','핵심 단어 하나만 조금 높고 길게. 나머지는 낮춘다.','문장 끝을 내려서 닫는다. 올리면 질문, 유지하면 미완성.','발표·면접은 320~370음절/분(뉴스 아나운서 약 350), 쉼은 4어절마다 0.5초, 문장 끝 0.7초.'], easy:'택배를 쉬지 않고 계속 던지면 받는 사람이 떨어뜨린다. 한 상자 주고 한 박자 쉬면 다 받는다. 쉼은 내가 숨 쉬는 자리가 아니라 상대가 받아 정리하는 시간이다.', why:'듣는 사람은 단어를 모아 구 단위로 해석한다. 쉼이 없으면 처리 대기열이 넘쳐 뒤가 사라진다. 강세와 억양은 "어디가 중요한가"의 표지판이고, 문장 끝 하강은 "한 단위 끝" 신호다.', sign:'말속도 측정 320~370에 쉼 표시대로 읽힌다. 상대가 되묻지 않는다.', miss:'전부 강조하기. 다 힘주면 아무것도 안 들린다. 한 문장에 강조 하나.', tool:'전달 › 끊어읽기 설계'},
   {t:'억양 · 단조로움 벗어나기', one:'음높이가 움직여야 귀가 따라온다', how:['같은 문장을 "기쁘게 / 놀라서 / 조용히" 세 가지로 읽어 녹음한다.','핵심 단어에서 음을 살짝 올리고, 문장 끝에서 내린다. 음높이 그래프로 확인.','질문은 끝을 올리고, 설명은 내린다. 나열은 "하나↗, 둘↗, 셋↘".'], easy:'평평한 도로는 졸리고, 오르막 내리막이 있어야 정신이 든다. 음높이가 한 줄로 평평하면 듣는 사람이 졸고, 강조 단어에서 올라갔다 문장 끝에서 내려오면 따라온다.', why:'억양(프로소디)은 의미의 표지판이다. 청자는 음높이 변화로 새 정보·중요도·문장 경계를 파악한다. 단조로운 말은 정보 밀도가 같아 보여 집중이 끊긴다.', sign:'음높이 그래프에서 30초 폭이 6반음 이상, 문장 끝마다 선이 내려간다.', miss:'억양을 과장해서 연기하듯 하기. 강조 하나, 끝 하강 하나면 충분하다.', tool:'도구 › 음높이 그래프'},
   {t:'대표기도 · 성경 봉독 요령', one:'첫 문장 느리게, 끝은 내리고', how:['첫 문장은 평소보다 느리게. 듣는 사람이 귀를 맞추는 시간.','고유명사·숫자 앞에서 짧게 쉰다.','구절 끝은 내리고, 다음 구절 첫 단어를 조금 올려 시작.','마이크는 입에서 주먹 하나 거리, 각도는 턱 쪽으로.'], easy:'낯선 사람 목소리는 처음 10초 동안 귀가 "적응"한다. 그동안 빠르면 앞부분이 통째로 날아간다. 첫 문장을 천천히 주면 그 뒤는 보통 속도라도 다 들린다.', why:'회중은 원고가 없다. 속도를 낮추고 쉼을 넣어야 따라올 수 있고, 문장 끝 하강이 규칙적이어야 "어디까지 한 문장인지"가 들린다. 마이크 각도는 파열음 팝 소리를 줄인다.', sign:'봉독 후 "잘 들렸다"는 말을 듣는다. 녹음에서 문장 경계가 분명하다.', miss:'긴장해서 첫 문장부터 빨라지기. 첫 문장은 일부러 느리게.', tool:'전달 › 말속도'},
   {t:'ENTP를 위한 처방', one:'생각이 말보다 빠른 사람의 해법', how:['속도가 뜬다 → 문장 끝을 내려 닫는 습관 하나만 잡아도 절반은 해결.','새 아이디어로 튀기 전에 "지금 문장"을 끝낸다.','즉흥이 강점이니 원고를 통째로 외우지 말고 강조 단어 3개만 설계.','지루하면 랜덤 루틴과 오늘의 도전을 쓴다.'], easy:'머릿속 생각은 고속도로, 말은 국도다. 고속도로 속도로 국도를 달리면 사고 난다. 문장 끝마다 잠깐 서는 것(끝 하강)이 신호등이다.', why:'말이 빠르고 문장이 꼬리를 무는 유형은 내용이 아니라 신호(쉼·끝 하강)가 부족해서 안 들린다. 신호만 보태면 같은 속도로도 훨씬 또렷하다.', sign:'녹음에서 문장이 끝나는 지점이 들린다. "그래서, 근데, 아 그리고"로 이어 붙이는 게 줄었다.', miss:'속도를 억지로 줄이려다 답답해져 포기하기. 속도는 두고 쉼과 끝만.', tool:'루틴 › 오늘의 도전'},
@@ -568,7 +660,7 @@ const METHODS = {
  plan:[
   {t:'1주차 · 숨과 성대 풀기', one:'매일 기본 10분 + 지속음 기록', how:['매일: 기본 10분 루틴.','도구: "스ㅡ" 지속음 하루 3번, 최고값 기록. 목표 20초.','목 관리: 물 2L, 헛기침 세기.','주말: s/z 비율 재 두기(기준값).'], easy:'집을 지을 때 기초부터 붓는 주간. 이번 주는 소리보다 숨이 얼마나 일정한지만 본다.', why:'모든 상위 기술은 압력 안정 위에 선다. 지속음이 20초를 넘기 전에 고음이나 성량을 건드리면 목으로 보상하는 습관이 굳는다.', sign:'지속음 20초, 립트릴이 끊기지 않음.', miss:'첫 주부터 고음·성량 도전.', tool:'루틴 › 기본 10분'},
   {t:'2주차 · 울림 자리 잡기', one:'허밍·마스크·후두, 대화 톤 찾기', how:['매일: 기본 10분 + 허밍→모음 3분 추가.','도구: 대화 톤 찾기로 편한 음 저장, 매일 말소리와 비교.','녹음: 같은 문장을 월·금에 녹음해 비교.','노래: 5음계 하루 3키, "우" 사이렌.'], easy:'스피커 방향을 잡는 주간. 같은 힘으로 두 배 잘 들리는 자리를 찾는다.', why:'앞쪽 공명과 편한 음높이는 성량·명료도·지속력을 동시에 올리는 가장 효율 높은 변수다.', sign:'허밍 시 코·입술 진동, 대화 톤 차이 ±2반음.', miss:'콧소리로 빠지기. 코 막고 확인.', tool:'전달 › 대화 톤'},
-  {t:'3주차 · 조음과 전달', one:'잰말·말속도·끊어읽기·프로젝션', how:['매일: 발표 전 3분 + 잰말놀이 3문장(느림→빠름).','도구: 말속도 측정 주 3회, 끊어읽기 설계로 기도문 하나 녹음.','프로젝션 3m 구간 70점 목표.','면접 답변 연습 주 2회.'], easy:'이제 소리는 나오니 "글자"를 만드는 주간. 느리게 정확히가 규칙.', why:'조음과 프로소디는 명료도의 나머지 절반이다. 발성이 안정된 뒤에 얹어야 목이 아니라 혀·입술이 일한다.', sign:'잰말 3단계 통과 3개, 말속도 280~330, 프로젝션 70.', miss:'속도 욕심. 틀리면 반으로.', tool:'전달'},
+  {t:'3주차 · 조음과 전달', one:'잰말·말속도·끊어읽기·프로젝션', how:['매일: 발표 전 3분 + 잰말놀이 3문장(느림→빠름).','도구: 말속도 측정 주 3회, 끊어읽기 설계로 기도문 하나 녹음.','프로젝션 3m 구간 70점 목표.','면접 답변 연습 주 2회.'], easy:'이제 소리는 나오니 "글자"를 만드는 주간. 느리게 정확히가 규칙.', why:'조음과 프로소디는 명료도의 나머지 절반이다. 발성이 안정된 뒤에 얹어야 목이 아니라 혀·입술이 일한다.', sign:'잰말 3단계 통과 3개, 말속도 320~370, 프로젝션 70.', miss:'속도 욕심. 틀리면 반으로.', tool:'전달'},
   {t:'4주차 · 노래와 통합', one:'찬양 한 곡 완성 + 전체 점검', how:['매일: 찬양 전 6분 + 한 곡 잡는 순서(리듬→음정→가사).','도구: 음역대 테스트 재측정, 음정 게임 20점 목표.','고음: 반음씩 올리기로 편한 음역 위 2반음 확장.','주말: 1주차와 모든 숫자 비교. s/z, 지속음, 음역, 성량, 말속도.'], easy:'부품을 다 조립해 실제로 달려 보는 주간. 한 곡을 처음부터 끝까지 편하게.', why:'분리 훈련한 요소는 통합 과제에서 다시 묶여야 실전에서 자동으로 나온다. 숫자 비교가 다음 4주의 처방이 된다.', sign:'한 곡을 목 안 아프게 끝까지, 다음 날 목소리 그대로. 기록 탭 숫자가 1주차보다 올라 있음.', miss:'4주 끝났다고 멈추기. 다시 1주차로, 목표치만 올려서.', tool:'노래 · 기록'},
  ],
 };
@@ -662,7 +754,7 @@ renderModeLead(); renderSteps();
 // ---------- challenge ----------
 function chToday(){ return S.ch[todayKey()]||null; }
 function renderChallenge(){ const c=chToday(); const el=$('challenge'); if(!c){ el.className='challenge'; el.innerHTML='<div class="ic">🎲</div><div><div class="t">뽑기를 눌러 오늘의 도전을 받는다</div><div class="d">도전은 루틴과 별개로 하루 하나</div></div>'; $('chTag').textContent='뽑기'; return; } const d=CHALLENGES.find(x=>x.id===c.id); el.className='challenge'+(c.done?' done':''); el.innerHTML=`<div class="ic">${c.done?'✅':d.ic}</div><div><div class="t">${d.t}</div><div class="d">${d.d}</div></div>`; $('chTag').textContent=c.done?'완료':'진행 중'; }
-$('chDraw').onclick=()=>{ const cur=chToday(); if(cur&&cur.done) return; const pool=CHALLENGES.filter(x=>!cur||x.id!==cur.id).filter(x=>x.id!=='dict'||navigator.onLine); S.ch[todayKey()]={id:rnd(pool).id,done:false}; persist(); renderChallenge(); };
+$('chDraw').onclick=()=>{ const cur=chToday(); if(cur&&cur.done) return; const pool=CHALLENGES.filter(x=>!cur||x.id!==cur.id).filter(x=>!['dict','clar'].includes(x.id)||navigator.onLine); S.ch[todayKey()]={id:rnd(pool).id,done:false}; persist(); renderChallenge(); };
 $('chGo').onclick=()=>{ const c=chToday(); if(!c) return; showTab(CHALLENGES.find(x=>x.id===c.id).tab); };
 $('chDone').onclick=()=>{ const c=chToday(); if(!c) return; c.done=true; persist(); renderChallenge(); Tone.chime(); renderLog(); };
 function autoChallenge(id){ const c=chToday(); if(c&&c.id===id&&!c.done){ c.done=true; persist(); renderChallenge(); Tone.chime(); } }
@@ -722,7 +814,7 @@ const sylCount = t => (t.match(/[가-힣]/g)||[]).length + Math.round((t.match(/
 let sp=null;
 $('spSample').onclick=()=>{ $('spText').value=SPEED_SAMPLE; $('spSyl').textContent=sylCount(SPEED_SAMPLE); };
 $('spText').oninput=()=>$('spSyl').textContent=sylCount($('spText').value);
-function measureSpeed(text){ if(sp){ const sec=(performance.now()-sp)/1000; sp=null; clearInterval(window._spT); $('spBtn').textContent='▶ 시작'; const n=sylCount(text); const rate=Math.round(n/sec*60); $('spTime').textContent=sec.toFixed(1)+'s'; $('spRate').textContent=rate; const v= rate<200?'너무 느림': rate<=270?'낭독·기도에 좋음': rate<=330?'발표에 딱': rate<=380?'빠름 · 쉼을 늘려라':'너무 빠름'; $('spVerdict').textContent=v; S.speed.unshift({d:todayKey(),t:text.slice(0,14),r:rate}); S.speed=S.speed.slice(0,60); persist(); if(rate>=280&&rate<=330) autoChallenge('speed'); renderLog(); return; } const n=sylCount(text); if(n<10){ $('spVerdict').textContent='글이 너무 짧다'; return; } sp=performance.now(); $('spBtn').textContent='■ 다 읽었다'; $('spSyl').textContent=n; $('spRate').textContent='…'; window._spT=setInterval(()=>$('spTime').textContent=((performance.now()-sp)/1000).toFixed(1)+'s',100); }
+function measureSpeed(text){ if(sp){ const sec=(performance.now()-sp)/1000; sp=null; clearInterval(window._spT); $('spBtn').textContent='▶ 시작'; const n=sylCount(text); const rate=Math.round(n/sec*60); $('spTime').textContent=sec.toFixed(1)+'s'; $('spRate').textContent=rate; const v= rate<240?'너무 느림': rate<300?'느린 편 · 봉독·기도엔 OK': rate<320?'차분함': rate<=370?'발표·면접에 딱 ✓': rate<=390?'빠름 · 쉼을 늘려라':'너무 빠름'; $('spVerdict').textContent=v; S.speed.unshift({d:todayKey(),t:text.slice(0,14),r:rate}); S.speed=S.speed.slice(0,60); persist(); if(rate>=320&&rate<=370) autoChallenge('speed'); renderLog(); return; } const n=sylCount(text); if(n<10){ $('spVerdict').textContent='글이 너무 짧다'; return; } sp=performance.now(); $('spBtn').textContent='■ 다 읽었다'; $('spSyl').textContent=n; $('spRate').textContent='…'; window._spT=setInterval(()=>$('spTime').textContent=((performance.now()-sp)/1000).toFixed(1)+'s',100); }
 $('spBtn').onclick=()=>measureSpeed($('spText').value);
 
 // ---------- phrase marker ----------
@@ -838,7 +930,204 @@ function renderLog(){ const days=new Set(S.days); const today=new Date(); const 
   $('speedLog').innerHTML=S.speed.length?S.speed.slice(0,20).map(x=>`<tr><td class="mono">${x.d.slice(5)}</td><td>${x.t}…</td><td class="mono" style="text-align:right">${x.r}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">아직 없음</td></tr>';
   $('scores').innerHTML=S.scores.length?S.scores.slice(0,20).map(x=>`<tr><td class="mono">${x.d.slice(5)}</td><td>${x.s}…</td><td class="mono" style="text-align:right">${x.p}%</td></tr>`).join(''):'<tr><td colspan="3" class="empty">아직 없음</td></tr>';
   $('susLog').innerHTML=S.sus.length?S.sus.slice(0,20).map(x=>`<tr><td class="mono">${x.d.slice(5)}</td><td class="mono" style="text-align:right">${x.v}s</td></tr>`).join(''):'<tr><td colspan="2" class="empty">아직 없음</td></tr>';
+  try{ renderPronLog(); }catch(e){}
   if(days.has(todayKey())){ $('routineTag').textContent='오늘 완료 ✓'; $('routineTag').classList.remove('off'); } }
+
+// ================= v8 · 발음 탭 =================
+['read','clar','pq'].forEach(k=>{ if(!Array.isArray(S[k])) S[k]=[]; }); if(!S.pqWrong||typeof S.pqWrong!=='object') S.pqWrong={};
+CHALLENGES.push(
+  {id:'read', ic:'📰', t:'낭독 분석 70점 이상', d:'발음 탭 · 원고 하나 읽고 속도·쉼·높낮이', tab:'pron'},
+  {id:'clar', ic:'🔤', t:'명료도 테스트 90% 이상', d:'발음 탭 · 단어 8개 · 인터넷 필요', tab:'pron'},
+  {id:'vowel', ic:'👄', t:'모음 열기 드릴 한 바퀴', d:'발음 탭 · 거울 켜고 끝까지', tab:'pron'},
+  {id:'pq', ic:'📘', t:'표준 발음 퀴즈 8점 이상', d:'발음 탭 · 10문제', tab:'pron'}
+);
+Object.assign(STEP,{
+  vopen:{t:'모음 열기', d:'위아래 모음 · 옆 모음 구분', how:'"아 어 오"는 턱을 아래로(손가락 두 마디), "이 으"는 입꼬리를 옆으로. 한 모음 2초씩 과장해서.', cue:['아 — 어 — 오 (위아래)','이 — 으 — 에 (옆으로)','우 — 오 (입술 앞으로)']},
+  diph:{t:'이중모음 쪼개기', d:'오+아=와, 우+어=워', how:'천천히 쪼개서 "오-아", 점점 빠르게 붙여 "와". 과자·원래·의자·왜·웬일로 확인.', cue:['오아 → 와 · 과자','우어 → 워 · 원래','으이 → 의 · 의자']},
+  coda:{t:'받침 닫기', d:'받침을 끝까지 닫는다', how:'"밥·밭·박", "감·간·강"처럼 받침에서 입술·혀·목을 확실히 닫고 멈춘다. 다음 단어로 흘려 넘기지 않는다.', cue:['밥 · 밭 · 박','감 · 간 · 강','"꽃이 피었습니다" — [꼬치]']},
+  slash:{t:'끊어 읽기 낭독', d:'4어절마다 / · 문장 끝 //', how:'발음 탭 낭독 원고를 "/"에서 0.5초, "//"에서 0.7초 쉬며 읽는다. 쉼 직후 첫 음절을 또렷하게.', cue:['/ 에서 하나', '// 에서 하나 둘','쉼 다음 첫 글자를 세게']},
+});
+MODES.pron={lead:'발음이 잘 전달되게. 숨 → 모음 → 이중모음 → 받침 → 잰말 → 끊어 읽기. 면접·발표 전에도 좋다.', steps:[['breath',45],['vopen',60],['diph',45],['coda',45],['twist',60],['slash',60]]};
+
+// ---------- 낭독 분석기 ----------
+const RD_SAMPLE='안녕하세요, 지원자 조인서입니다. 저는 한번 시작한 일을 끝까지 기록하며 해내는 사람입니다. 매일 턱걸이와 공부 시간을 적어 왔고, 그 기록 덕분에 흔들리는 날에도 다시 시작할 수 있었습니다. 이 학과에서도 같은 태도로 배우겠습니다.';
+let rdFree=false;
+function autoSlash(t){ const out=[]; t.replace(/\s+/g,' ').trim().replace(/([.?!])\s+/g,'$1\n').split('\n').forEach(sent=>{ const w=sent.split(' ').filter(Boolean); if(!w.length) return; let run=0; const parts=[]; w.forEach((x,i)=>{ parts.push(x); run++; if(i===w.length-1) return; if(/[,;:]$/.test(x)||run>=4){ parts.push('/'); run=0; } }); out.push(parts.join(' ')+' //'); }); return out.join(' '); }
+function renderRdView(){ const t=$('rdText').value.trim(); if(!t||rdFree){ $('rdView').classList.remove('on'); return; } const esc=x=>x.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); $('rdView').innerHTML=t.split(/(\/\/|\/)/).map(x=>x==='//'?'<span class="sl2">//</span>':x==='/'?'<span class="sl">/</span>':esc(x)).join(''); $('rdView').classList.add('on'); }
+$('rdSample').onclick=()=>{ rdFree=false; $('rdText').value=autoSlash(RD_SAMPLE); S.rdText=$('rdText').value; persist(); renderRdView(); };
+$('rdSlash').onclick=()=>{ rdFree=false; const t=$('rdText').value.replace(/\s*\/+\s*/g,' ').trim(); if(!t){ $('rdText').value=autoSlash(RD_SAMPLE); } else $('rdText').value=autoSlash(t); S.rdText=$('rdText').value; persist(); renderRdView(); };
+$('rdFree').onclick=()=>{ rdFree=!rdFree; $('rdFree').classList.toggle('on',rdFree); $('rdHint').textContent=rdFree?'자유 말하기: 속도는 못 재고 쉼·높낮이만 본다. 면접 답변을 즉석으로 해 보자.':'시작을 누르고 1초 조용히 → 읽기. 다 읽고 3초 조용하면 자동 종료.'; renderRdView(); };
+$('rdText').oninput=()=>{ S.rdText=$('rdText').value; persist(); renderRdView(); };
+$('rdText').value=S.rdText||autoSlash(RD_SAMPLE); renderRdView();
+
+let rd=null;
+const RD_GAP=200; // 0.2초 이상 무음 = 쉼 (파열음 막힘 ~0.1초는 제외)
+function rdSub({rms,f,now}){ if(!rd) return;
+  if(rd.phase==='calib'){ rd.noise.push(rms); if(now-rd.t0>900){ const n=medianF(rd.noise); rd.thr=Math.max(n*3.2,0.012); rd.phase='wait'; $('rdHint').textContent='지금 읽기 시작!'; Tone.click(true); } return; }
+  const v=rms>rd.thr;
+  if(v){ if(!rd.firstV){ rd.firstV=now; rd.phase='run'; $('rdHint').textContent='듣는 중… 다 읽으면 3초 조용히 (또는 ■)'; }
+    if(rd.curStart==null) rd.curStart=now; rd.lastV=now; if(f>60&&f<420) rd.f.push({t:now,f}); }
+  else if(rd.curStart!=null && now-rd.lastV>=RD_GAP){ rd.segs.push([rd.curStart,rd.lastV]); rd.curStart=null; }
+  if(rd.phase==='run' && now-rd.lastV>3000){ rdStop(); return; }
+  if(rd.phase==='run') drawRd(now);
+}
+Mic.subs.add(rdSub);
+$('rdStart').onclick=async()=>{ if(rd){ rdStop(); return; } if(!await needMic()) return; const text=$('rdText').value; if(!rdFree&&sylCount(text.replace(/\//g,''))<15){ $('rdHint').textContent='원고가 너무 짧다 (15음절 이상).'; return; } rd={t0:performance.now(),phase:'calib',noise:[],thr:0.02,segs:[],f:[],firstV:0,lastV:0,curStart:null}; $('rdStart').textContent='■ 다 읽었다'; $('rdHint').textContent='1초만 조용히… (주변 소음 측정)'; ['rdSpm','rdPause','rdChunk','rdPitch','rdScore'].forEach(id=>$(id).textContent='…'); $('rdVerdicts').innerHTML=''; };
+function drawRd(now, fin){ const c=$('rdCanvas'), ctx=c.getContext('2d'); const W=c.width,H=c.height; ctx.clearRect(0,0,W,H); if(!rd||!rd.firstV) return; const cs=getComputedStyle(document.documentElement); const t0=rd.firstV, t1=fin?rd.lastV:Math.max(now,t0+1000); const span=Math.max(4000,t1-t0); const X=t=>(t-t0)/span*W;
+  const segs=rd.segs.concat(rd.curStart!=null?[[rd.curStart,rd.lastV]]:[]);
+  for(let i=1;i<segs.length;i++){ const g=(segs[i][0]-segs[i-1][1])/1000; ctx.fillStyle= g>1.0?'rgba(240,80,110,.35)': g>=0.4?'rgba(74,222,128,.35)':'rgba(140,150,160,.25)'; ctx.fillRect(X(segs[i-1][1]),0,Math.max(2,X(segs[i][0])-X(segs[i-1][1])),H); }
+  ctx.fillStyle=cs.getPropertyValue('--amber'); segs.forEach(s=>ctx.fillRect(X(s[0]),H-14,Math.max(2,X(s[1])-X(s[0])),10));
+  ctx.fillStyle=cs.getPropertyValue('--led'); const lo=Math.log2(70),hi=Math.log2(330); rd.f.forEach(p=>{ const y=(H-20)-(Math.log2(p.f)-lo)/(hi-lo)*(H-26); ctx.fillRect(X(p.t),Math.max(2,Math.min(H-22,y)),2,2); });
+}
+function pct(a,p){ if(!a.length) return 0; const s=a.slice().sort((x,y)=>x-y); return s[Math.min(s.length-1,Math.max(0,Math.round((s.length-1)*p)))]; }
+function rdStop(){ const r=rd; rd=null; $('rdStart').textContent='▶ 분석 시작'; if(!r||!r.firstV){ $('rdHint').textContent='소리가 안 잡혔다. 마이크 가까이에서 다시.'; return; }
+  if(r.curStart!=null) r.segs.push([r.curStart,r.lastV]); rd=r; drawRd(0,true); rd=null;
+  const dur=(r.lastV-r.firstV)/1000; const gaps=[]; for(let i=1;i<r.segs.length;i++) gaps.push((r.segs[i][0]-r.segs[i-1][1])/1000);
+  const runs=r.segs.map(s=>(s[1]-s[0])/1000); const longest=runs.length?Math.max(...runs):0;
+  const text=$('rdText').value.replace(/\//g,''); const syl=rdFree?0:sylCount(text); const spm=syl?Math.round(syl/dur*60):0;
+  const np=gaps.length, mean=np?gaps.reduce((a,b)=>a+b,0)/np:0; const good=gaps.filter(g=>g>=0.4&&g<=1.0).length; const chunk=syl?syl/(np+1):0;
+  const fs=r.f.map(p=>p.f); const p5=pct(fs,0.05), p95=pct(fs,0.95); const st=fs.length>20?12*Math.log2(p95/p5):0; const med=medianF(fs);
+  $('rdSpm').textContent=spm||'–'; $('rdPause').textContent=np+'회 · '+(np?mean.toFixed(2)+'s':'–'); $('rdChunk').textContent=syl?chunk.toFixed(1):'–'; $('rdPitch').textContent=st?st.toFixed(1)+' 반음':'–';
+  const V=[]; let score=0, max=0;
+  if(syl){ max+=35; let s, cls, msg; if(spm>=320&&spm<=370){ s=35; cls='g'; msg='아나운서 기준대(약 350) ✓ 듣기 편한 속도'; } else if(spm>=300&&spm<320){ s=30; cls='g'; msg='차분한 편 · 봉독·기도라면 딱 좋다'; } else if(spm>370&&spm<=390){ s=24; cls='y'; msg='빠름 · 말을 늦추지 말고 쉼을 늘린다'; } else if(spm>390){ s=12; cls='r'; msg='너무 빠름 · 긴장하면 이렇게 된다. "/"마다 반드시 멈춘다'; } else if(spm>=260){ s=24; cls='y'; msg='느린 편 · 쉼이 너무 길거나 글자를 늘이고 있다'; } else { s=12; cls='r'; msg='많이 느림 · 문장 안 쉼을 줄인다'; } score+=s; V.push([cls,`<b>속도 ${spm}음절/분</b> — ${msg}`]); }
+  max+=35; { let s=0, cls, msg; const ratio=np?good/np:0; if(syl){ if(chunk>20){ cls='r'; msg='쉼이 부족하다 · 4어절(12음절)마다 한 번은 끊자'; s=8; } else if(chunk<7){ cls='y'; msg='너무 자주 끊긴다 · 의미 단위(주어/목적어/서술어)로 묶자'; s=18; } else { cls='g'; msg='끊는 간격이 좋다 ✓'; s=22; } } else { if(longest>6){ cls='r'; msg='6초 넘게 쉼 없이 이어진 구간이 있다'; s=8; } else { cls='g'; msg='쉼 간격 괜찮다 ✓'; s=22; } }
+    s+=Math.round(13*ratio); score+=s; V.push([cls,`<b>쉼 ${np}회 · 평균 ${np?mean.toFixed(2):'–'}초</b> — ${msg}. 좋은 쉼(0.4~1초) ${good}/${np}, 최장 연속 발화 ${longest.toFixed(1)}초`]); }
+  if(st){ max+=30; let s, cls, msg; if(st>=10){ s=30; cls='g'; msg='높낮이가 살아 있다 ✓'; } else if(st>=6){ s=20; cls='y'; msg='보통 · 핵심어 하나를 살짝 높고 길게'; } else { s=8; cls='r'; msg='단조롭다 · 핵심어는 올리고 문장 끝은 내려 닫자'; } score+=s; V.push([cls,`<b>높낮이 폭 ${st.toFixed(1)}반음</b> (평균 ${noteName(med)}, ${Math.round(med)}Hz) — ${msg}. 참고: 남성 아나운서 평균 말소리 약 159Hz, 전체 폭 약 21반음. 베이스 목소리는 높이를 억지로 올리지 말고 폭만 넓힌다.`]); }
+  const fin=max?Math.round(score/max*100):0; $('rdScore').textContent=fin||'–';
+  $('rdVerdicts').innerHTML=V.map(([c,t])=>`<div class="${c}">${t}</div>`).join('');
+  $('rdHint').textContent= dur<4?'너무 짧게 잡혔다. 마이크 가까이에서 원고 전체를 읽어 보자.':'그래프: 노란 막대=말한 구간, 초록=좋은 쉼, 빨강=긴 쉼, 점=음높이';
+  S.read.unshift({d:todayKey(),spm,np,st:Math.round(st*10)/10,s:fin}); S.read=S.read.slice(0,60); persist(); if(fin>=70) autoChallenge('read'); renderLog(); Tone.chime();
+}
+
+// ---------- 자모 ----------
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', JONG=' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+function jamo(word){ const out=[]; for(const ch of word){ const c=ch.charCodeAt(0)-0xAC00; if(c<0||c>11171){ continue; } out.push({k:'c',v:CHO[Math.floor(c/588)]}); out.push({k:'v',v:JUNG[Math.floor((c%588)/28)]}); const j=c%28; if(j) out.push({k:'j',v:JONG[j]}); } return out; }
+function jamoCat(x){ if(x.k==='j') return '받침'; if(x.k==='v') return 'ㅘㅙㅚㅝㅞㅟㅢㅑㅒㅕㅖㅛㅠ'.includes(x.v)?'이중모음':'단모음'; if('ㄲㄸㅃㅆㅉ'.includes(x.v)) return '된소리'; if('ㅋㅌㅍㅊ'.includes(x.v)) return '거센소리'; if('ㄱㄷㅂㅅㅈ'.includes(x.v)) return '예사소리'; if(x.v==='ㅇ') return null; return 'ㄴㅁㄹㅎ'; }
+
+// ---------- 명료도 테스트 ----------
+const CL_BANK={
+  tense:['달걀','딸기','탈춤','불빛','뿔피리','풀잎','방석','빵집','자석','짜장','차표','굴뚝','꿀벌','살구','쌀밥','가지','까치','카드','공책','콩밭','동굴','통닭','상자','쌍둥이','바다','파도','다리','따로','타조','사과','싸움','조개','쪽지','초록'],
+  vowel:['과자','원래','의자','왜가리','웬일','외투','위층','귀신','여름','요리','유리','서랍','소금','수첩','거울','그늘','어부','오리','우물','에너지','애국가','계단','예배','얘기','회의','희망','뭐든지','쥐포'],
+  coda:['밥솥','밭일','박수','감기','간식','강물','갈대','곧장','곰탕','넓이','닭장','흙길','값어치','맑음','앉기','읽기','젊음','꽃잎','부엌','낮잠','숲길','밖','몫','삶','빛','옷장','입술','목적','발톱','핵심'],
+};
+CL_BANK.mix=[...CL_BANK.tense,...CL_BANK.vowel,...CL_BANK.coda];
+let clSet='mix', clWords=[];
+function clNew(){ const pool=CL_BANK[clSet].slice(); clWords=[]; while(clWords.length<8&&pool.length){ clWords.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); } $('clWords').innerHTML=clWords.map((w,i)=>`<div>${w}<small>${i+1}</small></div>`).join(''); $('clDiff').innerHTML=''; $('clPct').textContent='–'; $('clWeak').textContent='–'; }
+seg('clSet', d=>{ clSet=d.c; clNew(); }); $('clNew').onclick=clNew; clNew();
+bindRec('clRec','clRecs','단어');
+function clTag(){ $('clTag').textContent=navigator.onLine?'인터넷 연결됨':'인터넷 필요 · 지금 오프라인'; } clTag(); window.addEventListener('online',clTag); window.addEventListener('offline',clTag);
+if(!SR){ $('clBtn').disabled=true; $('clHint').textContent='이 브라우저는 음성인식을 지원하지 않는다. 사파리에서 열거나, 녹음해서 직접 들어 보자.'; }
+let clRec=null, clOn=false;
+$('clBtn').onclick=()=>{ if(clOn){ clRec.stop(); return; } if(!navigator.onLine){ $('clHint').textContent='오프라인이라 채점은 못 한다. "녹음해서 듣기"로 직접 확인하자.'; return; } if(Mic.on) Mic.stop(); clRec=new SR(); clRec.lang='ko-KR'; clRec.interimResults=true; clRec.continuous=true; let heard=''; clRec.onresult=e=>{ heard=''; for(let i=0;i<e.results.length;i++) heard+=e.results[i][0].transcript+' '; $('clDiff').textContent=heard; }; clRec.onerror=e=>{ $('clHint').textContent= e.error==='not-allowed'?'마이크 권한이 막혀 있다.': e.error==='network'?'인터넷이 필요하다.':'인식 오류: '+e.error; }; clRec.onend=()=>{ clOn=false; $('clBtn').textContent='읽기 시작'; if(heard.trim()) clGrade(heard); }; try{ clRec.start(); clOn=true; $('clBtn').textContent='다 읽었다 (멈춤)'; $('clHint').textContent='1번부터 차례로, 단어 사이 0.5초씩 쉬며 또박또박.'; }catch(e){} };
+function clGrade(heard){ const T=[]; clWords.forEach((w,wi)=>jamo(w).forEach((x,ji)=>T.push(Object.assign({w:wi},x)))); const H=jamo(heard.replace(/[^가-힣]/g,'')); const n=T.length,m=H.length; const dp=Array.from({length:n+1},()=>new Uint16Array(m+1)); for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) dp[i][j]=(T[i].v===H[j].v&&T[i].k===H[j].k)?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]); let i=0,j=0; while(i<n&&j<m){ if(T[i].v===H[j].v&&T[i].k===H[j].k){ T[i].ok=true; i++; j++; } else if(dp[i+1][j]>=dp[i][j+1]) i++; else j++; }
+  const ok=T.filter(x=>x.ok).length; const p=Math.round(ok/Math.max(1,n)*100); const miss={}; T.filter(x=>!x.ok).forEach(x=>{ const c=jamoCat(x); if(c) miss[c]=(miss[c]||0)+1; }); const weak=Object.entries(miss).sort((a,b)=>b[1]-a[1]);
+  $('clDiff').innerHTML=clWords.map((w,wi)=>{ const js=T.filter(x=>x.w===wi); const bad=js.filter(x=>!x.ok); return `<span class="${bad.length?'bad':'ok'}">${w}</span>`+(bad.length?`<small style="font-size:12px;color:var(--muted)"> (${bad.map(x=>x.v+(x.k==='j'?'받침':'')).join(' ')})</small>`:'')+'&nbsp; '; }).join('')+`<div style="font-size:13px;color:var(--muted);margin-top:6px">들린 대로: ${heard}</div>`;
+  $('clPct').innerHTML=p+'%'; $('clWeak').textContent=weak.length?weak.slice(0,2).map(([k,v])=>k+' '+v).join(' · '):'없음 ✓';
+  $('clHint').textContent= p>=95?'아주 또렷하다. 쉼을 줄여 조금 빠르게 다시.': p>=85?'빨간 단어만 천천히 세 번, 받침을 끝까지 닫고.':'단어 사이를 더 띄우고, 입을 두 배로 벌려 다시.';
+  S.clar.unshift({d:todayKey(),p,w:weak.length?weak[0][0]:'-'}); S.clar=S.clar.slice(0,60); persist(); if(p>=90) autoChallenge('clar'); renderLog(); }
+
+// ---------- 모음 열기 드릴 ----------
+const VW={
+  mono:[['ㅏ','턱을 아래로 크게 — 손가락 두 마디가 세로로 들어갈 만큼. 입꼬리는 그대로.','아버지 · 바다 · 사랑'],['ㅓ','ㅏ보다 턱을 조금 덜 내린다. 입술은 둥글리지 않는다(ㅗ와 다름).','어머니 · 서랍 · 거울'],['ㅗ','입술을 작고 동그랗게 앞으로 모은다.','오리 · 소금 · 보리'],['ㅜ','ㅗ보다 더 작게, 더 앞으로 내민다.','우물 · 수첩 · 구름'],['ㅡ','입술은 옆으로 평평하게, 이 사이는 좁게. 둥글리지 않는다.','그늘 · 은혜 · 으뜸'],['ㅣ','입꼬리를 양옆으로 당긴다. 웃는 입.','이마 · 기도 · 시계'],['ㅔ','ㅣ에서 턱을 조금 내린다.','세상 · 네모 · 메모'],['ㅐ','ㅔ보다 조금 더 벌린다. 요즘 서울말에선 ㅔ와 거의 같으니 살짝만 크게.','개미 · 배추 · 새벽']],
+  diph:[['ㅘ','오 + 아 → 와. 천천히 쪼갰다가 붙인다.','과자 · 사과 · 화목'],['ㅝ','우 + 어 → 워','원래 · 권사 · 뭐든지'],['ㅢ','으 + 이 → 의. 첫음절 "의"는 꼭 이중모음으로.','의자 · 의사 · 의미'],['ㅙ','오 + 애 → 왜','왜 · 돼지 · 괜찮아'],['ㅞ','우 + 에 → 웨','웬일 · 궤도 · 훼손'],['ㅑ','이 + 아 → 야','야구 · 갸름 · 향기'],['ㅕ','이 + 어 → 여','여름 · 평화 · 경건'],['ㅛ','이 + 오 → 요','요리 · 교회 · 효도'],['ㅠ','이 + 우 → 유','유리 · 규칙 · 휴식']],
+  round:[['서울','"서을"이 되지 않게 — "울"에서 입술을 확실히 앞으로.','서울 · 우울 · 구울'],['우유','두 번 다 입술을 내민다.','우유 · 유후 · 두유'],['순종','ㅜ와 ㅗ 둘 다 동그랗게.','순종 · 문동 · 춘곤'],['주님','"즈님"이 되지 않게.','주님 · 구원 · 부활'],['원','"언"이 되지 않게. 우 → 어로 미끄러진다.','원 · 권 · 훤'],['꿈','입술을 모은 채 받침 ㅁ으로 닫는다.','꿈 · 숨 · 둠']],
+};
+let vwSet='mono', vw=null;
+seg('vwSet', d=>{ vwSet=d.v; vwShow(0); });
+function vwShow(i){ const a=VW[vwSet][i]; $('vwBig').textContent=a[0]; $('vwHow').textContent=a[1]; $('vwWord').textContent='단어: '+a[2]; $('vwProg').textContent=(i+1)+'/'+VW[vwSet].length; }
+vwShow(0);
+let vwHold=0, vwHoldStart=0;
+Mic.subs.add(({pct,now})=>{ if(!document.getElementById('p-pron').classList.contains('on')) return; $('vwFill').style.width=pct+'%'; if(!vw) return; if(pct>=40){ if(!vwHoldStart) vwHoldStart=now; vwHold=(now-vwHoldStart)/1000; $('vwHold').textContent=vwHold.toFixed(1)+'s'; } else vwHoldStart=0; });
+$('vwStart').onclick=async()=>{ if(vw) return; await needMic(); const list=VW[vwSet]; let i=0, phase=0; vw={}; vwShow(0); Tone.click(true);
+  const per=vwSet==='mono'?4:5; let left=per; $('vwHold').textContent='–';
+  vw.t=setInterval(()=>{ left--; Tone.click(left===0); if(left<=0){ i++; if(i>=list.length){ vwEnd(true); return; } vwShow(i); left=per; vwHoldStart=0; } },1000); $('vwStart').textContent='진행 중…'; };
+function vwEnd(done){ if(!vw) return; clearInterval(vw.t); vw=null; $('vwStart').textContent='▶ 시작'; if(done){ Tone.chime(); $('vwHow').textContent='한 바퀴 끝! 같은 단어를 녹음해 처음 녹음과 비교해 보자.'; autoChallenge('vowel'); } }
+$('vwStop').onclick=()=>vwEnd(false);
+bindRec('vwRec','vwRecs','모음');
+let mirStream=null;
+$('mirBtn').onclick=async()=>{ if(mirStream){ mirStream.getTracks().forEach(t=>t.stop()); mirStream=null; $('mirror').hidden=true; $('mirBtn').textContent='🪞 거울 켜기'; return; } try{ mirStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}); $('mirror').srcObject=mirStream; $('mirror').hidden=false; $('mirror').play().catch(()=>{}); $('mirBtn').textContent='🪞 거울 끄기'; }catch(e){ $('mirBtn').textContent='카메라 권한이 필요하다'; } };
+
+// ---------- 표준 발음 퀴즈 ----------
+const PQ=[
+ ['밟다','밥따','발따','겹받침 ㄼ은 보통 [ㄹ]로 나지만 "밟-"은 자음 앞에서 [ㅂ]으로 난다 (표준 발음법 제10항 다만).'],
+ ['넓다','널따','넙따','겹받침 ㄼ은 자음 앞에서 [ㄹ]로 난다 (제10항).'],
+ ['넓죽하다','넙쭈카다','널쭈카다','"넓죽하다·넓둥글다"는 예외로 [넙]이다 (제10항 다만).'],
+ ['맑다','막따','말따','겹받침 ㄺ은 자음 앞에서 [ㄱ]으로 난다 (제11항).'],
+ ['맑게','말께','막께','용언 어간의 ㄺ은 ㄱ 앞에서만 [ㄹ]로 난다 (제11항 다만). 맑다[막따]와 비교.'],
+ ['읽고','일꼬','익꼬','ㄱ 앞이라 [ㄹ] (제11항 다만). 읽다[익따]는 [ㄱ].'],
+ ['짧게','짤께','짭께','ㄼ은 [ㄹ]로, 뒤 ㄱ은 된소리 (제10항·제25항).'],
+ ['닭을','달글','다글','겹받침 뒤에 모음 조사가 오면 뒤 자음을 옮겨 발음한다 (제14항).'],
+ ['흙이','흘기','흐기','제14항: 뒤 받침 ㄱ이 다음 음절로 넘어간다.'],
+ ['여덟을','여덜블','여덜를','제14항: ㄼ의 ㅂ이 넘어간다.'],
+ ['넋이','넉씨','너기','제14항: ㄳ의 ㅅ이 넘어가며 된소리가 된다.'],
+ ['앉아','안자','아나','제14항: ㄵ의 ㅈ이 넘어간다.'],
+ ['값어치','가버치','갑써치','"어치" 앞에서는 대표음 [ㅂ]으로 바꾼 뒤 넘긴다 (제15항).'],
+ ['디귿이','디그시','디그디','한글 자모 이름은 특별 규정: 디귿이[디그시], 지읒이[지으시] (제16항).'],
+ ['키읔이','키으기','키으키','자모 이름 규정: 키읔이[키으기] (제16항).'],
+ ['피읖을','피으블','피으플','자모 이름 규정: 피읖을[피으블] (제16항).'],
+ ['꽃이','꼬치','꼬시','받침 ㅊ은 모음 조사 앞에서 그대로 넘어간다 (제13항).'],
+ ['밭을','바틀','바슬','받침 ㅌ이 그대로 넘어간다 (제13항). [바슬]은 흔한 오류.'],
+ ['굳이','구지','구디','ㄷ 받침 + 이 → [지] 구개음화 (제17항).'],
+ ['신라','실라','신나','ㄴ이 ㄹ 앞에서 [ㄹ]로 (제20항).'],
+ ['생산량','생산냥','생살량','이 경우는 ㄹ을 [ㄴ]으로 발음한다 (제20항 다만).'],
+ ['의견란','의견난','의결란','제20항 다만: [의견난].'],
+ ['공권력','공꿘녁','공꿜력','제20항 다만 + 된소리: [공꿘녁].'],
+ ['상견례','상견녜','상결례','제20항 다만: [상견녜].'],
+ ['결단력','결딴녁','결단력','된소리 + 제20항 다만: [결딴녁].'],
+ ['동원령','동원녕','동월령','제20항 다만: [동원녕].'],
+ ['희망','히망','희망','자음을 첫소리로 가진 "ㅢ"는 [ㅣ]로 발음한다 (제5항 다만 3).'],
+ ['늴리리','닐리리','늬리리','제5항 다만 3: 자음 뒤 ㅢ는 [ㅣ].'],
+ ['우리의','우리의/우리에','우리으','조사 "의"는 [ㅔ]로 발음해도 된다 (제5항 다만 4).'],
+ ['협의','혀븨/혀비','혀벼','첫음절이 아닌 "의"는 [ㅣ]도 허용 (제5항 다만 4).'],
+ ['계시다','계시다/게시다','개시다','"예·례" 외의 ㅖ는 [ㅔ]도 허용 (제5항 다만 2).'],
+ ['맛있다','마딛따/마싣따','마시따','표준은 [마딛따], [마싣따]도 허용 (제15항 붙임).'],
+ ['김밥','김밥/김빱','김빠','2016년부터 [김빱]도 표준으로 인정됐다.'],
+ ['효과','효과','효꽈','[효과]만 표준. [효꽈]는 비표준.'],
+ ['관건','관건','관껀','[관건]만 표준.'],
+ ['불법','불법/불뻡','불럽','[불뻡]도 표준으로 인정됐다.'],
+ ['안간힘','안간힘/안깐힘','앙간힘','[안깐힘]도 표준으로 인정됐다.'],
+ ['갈등','갈뜽','갈등','한자어에서 ㄹ 받침 뒤 ㄷ·ㅅ·ㅈ은 된소리 (제26항).'],
+ ['발전','발쩐','발전','제26항: ㄹ 뒤 ㅈ → [ㅉ].'],
+ ['몰상식','몰쌍식','몰상식','제26항: ㄹ 뒤 ㅅ → [ㅆ].'],
+ ['할 것을','할꺼슬','할거슬','관형사형 "-ㄹ" 뒤의 예사소리는 된소리 (제27항).'],
+ ['솜이불','솜니불','소미불','합성어에서 뒤 단어가 "이"로 시작하면 [ㄴ]을 첨가 (제29항).'],
+ ['홑이불','혼니불','호치불','ㄴ 첨가 후 ㄷ→ㄴ 비음화: [혼니불] (제29항).'],
+ ['할 일','할릴','하릴','ㄴ 첨가 후 ㄹ 뒤라 [ㄹ]로: [할릴] (제29항 붙임 1).'],
+ ['옷 입다','온닙따','오딥따','ㄴ 첨가 + 비음화: [온닙따] (제29항).'],
+ ['금융','금늉/그뮹','금융','ㄴ 첨가형 [금늉], 연음형 [그뮹] 둘 다 표준.'],
+ ['6·25','유기오','육이오','ㄴ을 첨가하지 않는 예: [유기오] (제29항 다만).'],
+ ['송별연','송벼련','송별련','ㄴ 첨가 없이 연음: [송벼련] (제29항 다만).'],
+ ['등용문','등용문','등뇽문','ㄴ 첨가 없음 (제29항 다만).'],
+ ['끓는','끌른','끈는','ㅀ에서 ㅎ이 빠지고 ㄹ+ㄴ → [ㄹㄹ] (제12항·제20항).'],
+ ['밟는','밤는','발른','[밥]이 ㄴ 앞에서 [ㅁ]으로 비음화 (제10항·제18항).'],
+ ['읊고','읍꼬','을꼬','ㄿ은 [ㅂ]으로, 뒤는 된소리 (제11항).'],
+ ['핥다','할따','핟따','ㄾ은 [ㄹ]로 (제10항).'],
+ ['젖먹이','전머기','점머기','ㅈ 받침 → 대표음 [ㄷ] → ㅁ 앞에서 [ㄴ] (제18항).'],
+ ['장맛비','장마삐/장맏삐','장마비','사이시옷 뒤 된소리: [장마삐]가 원칙, [장맏삐]도 허용 (제30항).'],
+];
+let pq=null;
+seg('pqSet', d=>{ pq=null; $('pqWord').textContent=d.q==='wrong'?'오답 노트 모드 · 시작을 누른다':'시작을 누른다'; $('pqOpts').innerHTML=''; $('pqExp').innerHTML=''; pqStat(); $('pqSet').dataset.mode=d.q; });
+function pqStat(){ const w=Object.keys(S.pqWrong||{}).length; $('pqStat').textContent='전체 '+PQ.length+'문제 · 오답 노트 '+w+'개'; const b=S.pq.length?Math.max(...S.pq.map(x=>x.s)):0; $('pqBest').textContent=b?b+'/10':'–'; }
+pqStat();
+$('pqStart').onclick=()=>{ const sh=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]); const all=PQ.map((x,i)=>i); const wr=all.filter(i=>S.pqWrong[PQ[i][0]]); let qs; if($('pqSet').dataset.mode==='wrong'){ if(!wr.length){ $('pqWord').textContent='오답 노트가 비어 있다 👍'; return; } qs=sh(wr).slice(0,10); } else { const w3=sh(wr).slice(0,3); qs=sh([...w3,...sh(all.filter(i=>!w3.includes(i))).slice(0,10-w3.length)]); }
+  $('pqOpts').dataset.done=''; pq={qs,i:-1,score:0}; $('pqScore').textContent=0; pqNext(); };
+function pqNext(){ pq.i++; if(pq.i>=pq.qs.length){ const s=pq.score, n=pq.qs.length; $('pqWord').textContent=`끝! ${s}/${n}`; $('pqOpts').innerHTML=''; $('pqExp').innerHTML=s>=8?'좋다. 틀린 단어는 오답 노트에서 다시 나온다.':'오답 노트 모드로 한 번 더 돌려 보자.'; $('pqNext').disabled=true; if(n===10){ S.pq.unshift({d:todayKey(),s}); S.pq=S.pq.slice(0,60); } persist(); if(s>=8&&n===10) autoChallenge('pq'); pqStat(); renderLog(); pq=null; return; }
+  const q=PQ[pq.qs[pq.i]]; $('pqN').textContent=(pq.i+1)+'/'+pq.qs.length; $('pqWord').textContent=q[0]; $('pqExp').innerHTML=''; $('pqNext').disabled=true; const opts=[q[1],q[2]].sort(()=>Math.random()-0.5);
+  $('pqOpts').innerHTML=opts.map(o=>`<button data-o="${o}">[${o.replace(/\//g,'] / [')}]</button>`).join(''); }
+$('pqOpts').onclick=e=>{ const b=e.target.closest('button'); if(!b||!pq||!$('pqNext').disabled||b.parentNode.dataset.done==='1') return; const q=PQ[pq.qs[pq.i]]; const right=b.dataset.o===q[1]; $('pqOpts').querySelectorAll('button').forEach(x=>{ if(x.dataset.o===q[1]) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); }); $('pqOpts').dataset.done='1';
+  if(right){ pq.score++; $('pqScore').textContent=pq.score; delete S.pqWrong[q[0]]; Tone.click(true); } else { S.pqWrong[q[0]]=1; }
+  $('pqExp').innerHTML=`<b>${right?'정답!':'오답'}</b> ${q[3]}<br><b>지금</b> [${q[1].split('/')[0]}] — 소리 내어 세 번.`; persist(); $('pqNext').disabled=false; };
+$('pqNext').onclick=()=>{ $('pqOpts').dataset.done=''; if(pq) pqNext(); };
+
+// ---------- 발음 기록 ----------
+function renderPronLog(){ const e=(n)=>`<tr><td colspan="${n}" class="empty">아직 없음</td></tr>`;
+  if($('readLog')) $('readLog').innerHTML=S.read.length?S.read.slice(0,20).map(x=>`<tr><td class="mono">${x.d.slice(5)}</td><td class="mono">${x.spm||'자유'}</td><td class="mono">${x.np}회</td><td class="mono">${x.st||'–'}</td><td class="mono" style="text-align:right">${x.s}</td></tr>`).join(''):e(5);
+  if($('clarLog')) $('clarLog').innerHTML=S.clar.length?S.clar.slice(0,20).map(x=>`<tr><td class="mono">${x.d.slice(5)}</td><td>${x.w}</td><td class="mono" style="text-align:right">${x.p}%</td></tr>`).join(''):e(3);
+  if($('pqLog')) $('pqLog').innerHTML=S.pq.length?S.pq.slice(0,20).map(x=>`<tr><td class="mono">${x.d.slice(5)}</td><td class="mono" style="text-align:right">${x.s}/10</td></tr>`).join(''):e(2);
+  const cb=S.clar.length?Math.max(...S.clar.map(x=>x.p)):0; if($('clBest')) $('clBest').textContent=cb?cb+'%':'–';
+  if($('stClar')) $('stClar').textContent=S.read.length?S.read[0].s:'–'; }
+renderPronLog();
+
 renderLog();
 
 })();
