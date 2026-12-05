@@ -199,6 +199,29 @@ td{padding:6px;border-bottom:1px solid var(--line)}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .sync{color:var(--faint);font-size:12px;text-align:center;margin-top:6px}
 .kbd{display:inline-block;border:1px solid var(--line2);border-radius:5px;padding:0 6px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+/* diagnosis */
+.dx{display:flex;flex-wrap:wrap;gap:6px}
+.dx button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;color:var(--muted)}
+.dx button.on{background:var(--amber);color:#1a1200;border-color:var(--amber)}
+.rx{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.rx p{margin:6px 0 10px;font-size:14.5px;line-height:1.65}
+.rxp{font-size:14.5px;font-weight:700}
+.rxp b{color:var(--amber);font-size:12px;margin-right:8px}
+.rxl{display:flex;flex-direction:column;gap:6px}
+.rxi{display:flex;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;color:var(--ink);width:100%}
+.rxi:hover{border-color:var(--amber)}
+.rxi .n{width:26px;height:26px;border-radius:50%;background:var(--amber);color:#1a1200;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:13px;flex:none}
+.rxi b{display:block;font-size:15px}
+.rxi small{color:var(--muted);font-size:13px}
+.rxi .go{margin-left:auto;color:var(--amber);font-weight:700}
+.rxt{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.rxt b{color:var(--green);margin-right:8px;font-size:12px}
+.rxw{margin-top:8px;font-size:13.5px;color:var(--red)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
+.term{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.term b{color:var(--amber);font-size:15px}
+.term p{margin:4px 0;font-size:14px;line-height:1.6}
+.term small{color:var(--muted);font-size:12.5px}
 @media (max-width:420px){ .wrap{padding:12px 12px 96px} h1{font-size:20px} .led b{font-size:19px} }
 /* ---- v8 발음 탭 ---- */
 .readview{background:var(--ledbg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:18px;line-height:1.9;margin-top:10px;font-weight:600;display:none}
@@ -243,6 +266,13 @@ td{padding:6px;border-bottom:1px solid var(--line)}
   <!-- ===== HOME / ROUTINE ===== -->
   <section class="page on" id="p-home">
     <div class="rack">
+      <h2>내 목소리 진단 <span class="tag">맞춤 처방</span></h2>
+      <p class="lead">요즘 가장 신경 쓰이는 것 하나를 고른다. 어느 부품이 문제인지와 효과 좋은 순서대로 처방 3가지를 준다. 2주 하고 다시 재 본다.</p>
+      <div class="dx" id="dxList"></div>
+      <div id="dxOut"></div>
+    </div>
+
+    <div class="rack">
       <h2>오늘의 도전 <span class="tag" id="chTag">뽑기</span></h2>
       <p class="lead">매일 같은 건 지루하니까. 하나 뽑아서 끝내면 도장. 마음에 안 들면 다시 뽑는다.</p>
       <div class="challenge" id="challenge"><div class="ic">🎲</div><div><div class="t">뽑기를 눌러 오늘의 도전을 받는다</div><div class="d">도전은 루틴과 별개로 하루 하나</div></div></div>
@@ -275,7 +305,7 @@ td{padding:6px;border-bottom:1px solid var(--line)}
   <section class="page" id="p-methods">
     <div class="rack">
       <h2>훈련법과 원리</h2><p class="lead">카드마다 <b>한 줄 요약 → 방법 → 쉽게 말하면(비유) → 잘 되는 신호 → 흔한 실수</b> 순서. 정확한 원리는 접어 두었으니 궁금할 때만 펼친다.</p>
-      <div class="mtabs seg" id="mSeg"><button data-m="basics" class="on">기초 개념</button><button data-m="voice">발성</button><button data-m="sing">노래</button><button data-m="talk">전달</button><button data-m="talkpro">대화·면접</button><button data-m="care">목 관리</button><button data-m="plan">4주 코스</button></div>
+      <div class="mtabs seg" id="mSeg"><button data-m="basics" class="on">기초 개념</button><button data-m="voice">발성</button><button data-m="sing">노래</button><button data-m="talk">전달</button><button data-m="talkpro">대화·면접</button><button data-m="care">목 관리</button><button data-m="korean">발음 규칙</button><button data-m="plan">4주 코스</button><button data-m="terms">용어 사전</button></div>
       <div id="methods"></div>
     </div>
   </section>
@@ -483,9 +513,10 @@ td{padding:6px;border-bottom:1px solid var(--line)}
   <section class="page" id="p-tools">
     <div class="rack">
       <h2>음량 · 지속음 <span class="tag">오프라인</span></h2>
-      <p class="lead">"스ㅡ" 또는 "아ㅡ"를 점선 구간 안에서 흔들림 없이. 흔들리면 호흡 지지가 흔들리는 것. 목표 25초.</p>
+      <p class="lead">숨 한 번에 "아ㅡ"(또는 "스ㅡ")를 점선 구간 안에서 최대한 길게. 이 시간이 <b>최대발성지속시간(MPT)</b>이고, <b>음 흔들림</b>이 작을수록 숨이 고르게 받쳐 주고 있다는 뜻이다.</p>
       <div class="meter"><i id="volFill"></i><div class="band"></div></div>
-      <div class="leds"><div class="led"><small>음량</small><b id="volNow">0</b></div><div class="led"><small>지속</small><b id="susNow">0.0s</b></div><div class="led"><small>오늘 최고</small><b id="susBest">0.0s</b></div></div>
+      <div class="leds"><div class="led"><small>음량</small><b id="volNow">0</b></div><div class="led"><small>지속</small><b id="susNow">0.0s</b></div><div class="led"><small>오늘 최고</small><b id="susBest">0.0s</b></div><div class="led"><small>음 흔들림</small><b id="susStab">–</b></div></div>
+      <div class="tip"><b>기준</b> · "아ㅡ" 기준 성인 남성 대략 25~35초, 여성 15~25초. 10초 미만이 며칠씩 계속되면 이비인후과 진료를 권한다. 음 흔들림은 15¢ 이하면 안정, 30¢가 넘으면 숨이 흔들리는 중이다. 소리를 키우지 말고 배를 붙잡는다.</div>
     </div>
     <div class="rack">
       <h2>음높이 · 억양 그래프 <span class="tag">오프라인</span></h2>
@@ -525,6 +556,7 @@ td{padding:6px;border-bottom:1px solid var(--line)}
 
   <!-- ===== LOG ===== -->
   <section class="page" id="p-log">
+    <div class="rack"><h2>성장 요약 <span class="tag">처음 → 최근</span></h2><table><thead><tr><th>항목</th><th>처음</th><th>최근</th><th style="text-align:right">변화</th></tr></thead><tbody id="growLog"></tbody></table><div class="note">초록은 좋아진 것, 빨강은 나빠진 것. s/z 비율은 낮을수록 좋다. 말속도는 빠르기보다 280~330에 가까운 게 좋다.</div></div>
     <div class="rack"><h2>출석</h2><div class="cal" id="cal"></div><div class="note" id="chLog"></div></div>
     <div class="rack"><h2>낭독 분석</h2><table><thead><tr><th>날짜</th><th>음절/분</th><th>쉼</th><th>폭(반음)</th><th style="text-align:right">점수</th></tr></thead><tbody id="readLog"></tbody></table></div>
     <div class="rack"><h2>명료도 테스트</h2><table><thead><tr><th>날짜</th><th>가장 약한 소리</th><th style="text-align:right">자모 정확도</th></tr></thead><tbody id="clarLog"></tbody></table></div>
@@ -663,6 +695,49 @@ const METHODS = {
   {t:'3주차 · 조음과 전달', one:'잰말·말속도·끊어읽기·프로젝션', how:['매일: 발표 전 3분 + 잰말놀이 3문장(느림→빠름).','도구: 말속도 측정 주 3회, 끊어읽기 설계로 기도문 하나 녹음.','프로젝션 3m 구간 70점 목표.','면접 답변 연습 주 2회.'], easy:'이제 소리는 나오니 "글자"를 만드는 주간. 느리게 정확히가 규칙.', why:'조음과 프로소디는 명료도의 나머지 절반이다. 발성이 안정된 뒤에 얹어야 목이 아니라 혀·입술이 일한다.', sign:'잰말 3단계 통과 3개, 말속도 320~370, 프로젝션 70.', miss:'속도 욕심. 틀리면 반으로.', tool:'전달'},
   {t:'4주차 · 노래와 통합', one:'찬양 한 곡 완성 + 전체 점검', how:['매일: 찬양 전 6분 + 한 곡 잡는 순서(리듬→음정→가사).','도구: 음역대 테스트 재측정, 음정 게임 20점 목표.','고음: 반음씩 올리기로 편한 음역 위 2반음 확장.','주말: 1주차와 모든 숫자 비교. s/z, 지속음, 음역, 성량, 말속도.'], easy:'부품을 다 조립해 실제로 달려 보는 주간. 한 곡을 처음부터 끝까지 편하게.', why:'분리 훈련한 요소는 통합 과제에서 다시 묶여야 실전에서 자동으로 나온다. 숫자 비교가 다음 4주의 처방이 된다.', sign:'한 곡을 목 안 아프게 끝까지, 다음 날 목소리 그대로. 기록 탭 숫자가 1주차보다 올라 있음.', miss:'4주 끝났다고 멈추기. 다시 1주차로, 목표치만 올려서.', tool:'노래 · 기록'},
  ],
+ korean:[
+  {t:'받침은 일곱 소리뿐', one:'글자 받침은 많아도 소리는 ㄱ·ㄴ·ㄷ·ㄹ·ㅁ·ㅂ·ㅇ 7개', how:['부엌[부억], 밖[박] → ㄱ','옷[옫], 낮[낟], 꽃[꼳], 히읗[히읃] → ㄷ','잎[입], 앞[압] → ㅂ','겹받침은 하나만: 닭[닥], 값[갑], 앉다[안따], 읽다[익따], 밟다[밥따]','받침 끝에서 입을 닫고 멈춘다. 터뜨리지 않는다: 밥은 [밥]이지 [바브]가 아니다'], easy:'받침은 문을 "닫는" 소리다. ㄱ은 혀뿌리로, ㄷ은 혀끝으로, ㅂ은 입술로 길을 딱 막고 끝. 다시 열지 않는다.', why:'한국어 받침은 터뜨리지 않는 소리(불파음)다. 끝을 터뜨리면 어색하게 들리고, 아예 막지 않으면 받침이 사라져 "밥"이 "바"로 들린다. 표준 발음법 제8~11항.', sign:'"밥, 밭, 박"을 녹음하면 셋이 또렷이 구분된다.', miss:'받침을 생략하거나 "바브"처럼 터뜨리기.', tool:'발음 › 명료도 테스트'},
+  {t:'연음 · 받침이 넘어간다', one:'받침 + 모음이면 받침이 다음 글자로 이사', how:['옷이[오시], 꽃을[꼬츨], 밭에[바테], 부엌에[부어케]','겹받침은 뒤의 것만: 닭이[달기], 값을[갑쓸], 젊어[절머], 읽어[일거]','틀리기 쉬운 것: 꽃을[꼬슬]✗ 무릎을[무르블]✗ → [꼬츨] [무르플]','뜻 있는 단어 앞에서는 대표음으로 바꾼 뒤 넘긴다: 옷 안[오단], 겉옷[거돋], 맛없다[마덥따]'], easy:'받침이 뒤 글자의 빈자리(ㅇ)로 이사 간다. 단 "옷 안"처럼 새 단어 앞에선 일단 대표음(ㄷ)으로 짐을 싸서 이사 간다.', why:'연음은 한국어를 매끄럽게 잇는 핵심 규칙이다. 꽃을[꼬슬]처럼 잘못 넘기면 부정확하게 들린다. 표준 발음법 제13~15항.', sign:'"꽃이 피었다, 흙을 밟았다"를 [꼬치] [흘글 발받따]로 자연스럽게.', miss:'흙을[흐글]✗ → [흘글].', tool:'발음 › 표준 발음 퀴즈'},
+  {t:'비음화 · 유음화', one:'국물[궁물], 신라[실라]: 이웃 소리를 닮는다', how:['ㄱ·ㄷ·ㅂ + ㄴ·ㅁ → ㅇ·ㄴ·ㅁ: 국물[궁물], 먹는[멍는], 학년[항년]','닫는[단는], 꽃망울[꼰망울], 밥물[밤물], 앞날[암날], 십 년[심년]','ㄴ + ㄹ → ㄹㄹ: 신라[실라], 난로[날로], 칼날[칼랄], 한라산[할라산]','예외: 의견란[의견난], 생산량[생산냥]'], easy:'코로 나는 소리(ㄴ·ㅁ) 앞에서는 앞 받침도 코로 나는 소리로 바뀐다. 이웃 따라 옷을 갈아입는 것.', why:'자음이 이어질 때 혀와 입술이 덜 움직이도록 소리가 닮아 간다(자음동화). 글자대로 [국-물]로 끊으면 오히려 부자연스럽고 힘이 든다. "또박또박"은 글자대로가 아니라 규칙대로 정확히. 표준 발음법 제18~20항.', sign:'"국물, 신라, 십만 원"을 [궁물] [실라] [심마눤]으로 말한다.', miss:'정확하게 하려고 [국-물]로 끊어 읽기.', tool:'루틴 › 발음'},
+  {t:'된소리 · 거센소리', one:'막힌 받침 뒤는 된소리, ㅎ 옆은 거센소리', how:['국밥[국빱], 깎다[깍따], 입고[입꼬], 덮개[덥깨]','좋다[조타], 놓고[노코], 축하[추카], 입학[이팍], 생각하다[생가카다]','ㅎ 받침 + 모음은 ㅎ이 빠진다: 좋아[조아], 싫어[시러]','"-ㄹ" 뒤 된소리: 할 것을[할꺼슬], 갈 데가[갈떼가]'], easy:'막힌 받침 뒤에선 다음 소리가 눌려서 된소리, ㅎ은 옆 소리에 바람을 넣어 거센소리로 만든다.', why:'이 규칙이 빠지면 "축하"가 [축하]처럼 부자연스럽게 들린다. 축하·입학·생각하다처럼 ㅎ이 섞인 말은 면접·발표에 자주 나온다. 표준 발음법 제12, 23~28항.', sign:'"입학을 축하합니다"를 [이파글 추카함니다]로.', miss:'ㅎ을 따로 살려 [축-하]로 읽거나, ㅎ을 너무 세게 내 숨이 새기.', tool:'발음 › 표준 발음 퀴즈'},
+  {t:'구개음화 · "의" 읽기', one:'같이[가치], 희망[히망], 의사[의사]', how:['ㄷ·ㅌ + 이 → ㅈ·ㅊ: 굳이[구지], 같이[가치], 해돋이[해도지], 밭이[바치]','첫소리 "의"는 [의]: 의사, 의자, 의견','자음 + ㅢ는 [ㅣ]: 희망[히망], 무늬[무니], 띄어쓰기[띠어쓰기]','둘째 음절 이하는 [의]와 [이] 둘 다 된다: 주의[주의/주이]','조사 "의"는 [의]와 [에] 둘 다 된다: 저의[저의/저에]'], easy:'"의"는 자리마다 옷이 다르다. 맨 앞이면 정장 [의], 자음 뒤면 편한 옷 [이], 조사면 [에]도 된다.', why:'"의"는 가장 자주 틀리는 모음이다. 면접의 "저의 강점은"을 [저에]로 읽는 건 표준 발음으로 허용된다. 반대로 첫소리 "의사"를 [으사]나 [이사]로 뭉개면 흐리게 들린다. 표준 발음법 제5, 17항.', sign:'"의사의 희망은 민주주의의 회의다"를 막힘 없이.', miss:'첫소리 "의"를 [으]로 짧게 삼키기.', tool:'발음 › 표준 발음 퀴즈'},
+  {t:'모음 가르기 · ㅓ/ㅗ ㅡ/ㅜ ㅐ/ㅔ', one:'모음은 입 모양이 전부다', how:['ㅓ는 입술을 펴고 턱을 내린다, ㅗ는 입술을 둥글게 모은다: 거기/고기, 섬/솜','ㅡ는 입술을 옆으로, ㅜ는 앞으로 내민다: 그물/구물, 근/군','ㅐ는 ㅔ보다 턱을 조금 더 내린다: 개/게, 배/베','이중모음은 미끄러지듯: 와[오→아], 워[우→어]','거울 앞에서 단어 쌍을 번갈아 다섯 번'], easy:'ㅓ/ㅗ를 헷갈리면 "거기 고기 있어?"가 "고기 고기"가 된다. 턱은 위아래, 입술은 앞뒤.', why:'모음은 입 안 공간의 모양(혀 높이, 입술 둥글기)으로 정해진다. 이 차이가 작아지면 녹음에서 단어가 뭉개진다. 특히 ㅓ/ㅗ, ㅡ/ㅜ는 요즘 말에서 점점 비슷해지고 있어, 가르기만 해도 훨씬 또렷하다.', sign:'"거기 고기, 그 구두, 개 게"를 녹음해 들으면 다 구분된다.', miss:'입은 그대로 두고 혀로만 바꾸려 하기.', tool:'발음 › 모음 열기 드릴'},
+  {t:'문장 끝 살리기 · "-습니다"', one:'문장 끝 세 글자가 인상을 정한다', how:['-습니다[씀니다]: 했습니다[해씀니다], 있습니다[이씀니다]','-ㅂ니다[ㅁ니다]: 합니다[함니다], 갑니다[감니다]','끝 "다"를 삼키지 말고 낮고 짧게 닫는다','"~거든요, ~해가지고, ~같아요"를 줄이고 "~입니다, ~했습니다"로 닫는다'], easy:'문장 끝은 악수의 마지막 손 힘이다. 흐지부지 빠지면 자신 없어 보이고, 낮고 분명하게 닫으면 믿음직해 보인다.', why:'듣는 사람은 문장 끝에서 "이 사람이 확신하나"를 판단한다. 끝음절이 작아지거나 올라가면 불확실하게 들린다. 끝을 낮고 분명하게 닫는 것이 아나운서·면접 화법의 기본이다.', sign:'녹음에서 모든 문장의 마지막 글자가 들린다.', miss:'끝을 작게 흐리거나 "~습니다↗"로 올리기.', tool:'전달 › 면접 답변 연습'},
+  {t:'장단음 · 낭독 단계', one:'같은 글자도 길이로 뜻이 달라진다', how:['눈[눈ː] 하늘에서 내리는 눈 / 눈 얼굴의 눈','말[말ː] 언어 / 말 동물, 밤[밤ː] 열매 / 밤 시간, 벌[벌ː] 곤충 / 벌 처벌','긴소리는 첫음절에서만: 말ː씀 → 거짓말[거ː진말]','억지로 끌지 말고 반 박자만 더'], easy:'같은 글자도 길게 말하면 다른 단어다. 일상 말에선 많이 사라졌으니 봉독·낭독·방송 수준을 목표로 할 때만.', why:'표준어는 소리의 길이로 뜻을 구별한다(표준 발음법 제6~7항). 일상에선 구분이 약해졌지만 낭독에서 지키면 소리에 리듬과 품위가 생긴다. 초보는 건너뛰어도 된다.', sign:'"밤ː에 밤을 먹는다"를 구분해 읽는다.', miss:'모든 단어를 길게 끌기.', tool:'전달 › 끊어읽기 설계'},
+ ],
+};
+const TERMS=[
+ ['횡격막','폐 아래에 있는 돔 모양 근육. 숨을 들이쉴 때 아래로 내려가며 폐를 늘린다.','주사기 피스톤. 내려가면 공기가 들어온다.'],
+ ['성대','후두 속 두 장의 얇은 주름. 공기가 지나가며 1초에 100~300번 떨려 소리를 만든다.','입술을 붙이고 "브르르" 떠는 것의 아주 작은 버전.'],
+ ['후두','성대가 들어 있는 상자. 목 앞 튀어나온 울대뼈 부분이다.','기타 줄을 감싼 상자.'],
+ ['공명 · 울림','성대가 만든 작은 소리가 목·입·코 공간에서 커지고 색이 입혀지는 것.','같은 줄도 기타 몸통이 있어야 크게 울린다.'],
+ ['마스크','코·광대·입술 주변. 소리가 이 앞쪽에서 울리면 또렷하고 멀리 간다.','스피커를 상대 쪽으로 돌리는 것.'],
+ ['배음 · 포먼트','소리 하나에 섞여 있는 여러 높이의 소리들. 이 섞임이 음색과 모음(아·이·우)을 정한다.','같은 "도"도 피아노와 바이올린이 다르게 들리는 이유.'],
+ ['호흡 지지 (서포트)','소리를 내는 동안 배·옆구리가 서서히 버티며 공기를 일정하게 내보내는 것.','수도꼭지를 일정하게 틀어 두는 손.'],
+ ['SOVT','입술·빨대처럼 출구를 반쯤 막고 소리 내는 훈련. 성대가 편하게 떨린다. 립트릴·빨대 발성·허밍이 모두 여기 속한다.','풍선 입구를 손가락으로 반쯤 막고 바람 빼기.'],
+ ['기식성 · 압박성','성대가 덜 닫혀 바람이 새는 소리(기식성), 너무 세게 닫혀 조인 소리(압박성). 목표는 그 사이.','문을 덜 닫으면 바람이 새고, 쾅 닫으면 경첩이 상한다.'],
+ ['흉성 · 두성 · 믹스','낮은 음은 성대가 두껍게(흉성), 높은 음은 얇게(두성) 떤다. 둘을 매끈하게 잇는 게 믹스.','자동차 1단·2단, 그리고 부드러운 변속.'],
+ ['파사지오 (전환 구간)','흉성에서 두성으로 바뀌는 음 구간. 남성은 보통 D4~F4 근처. 여기서 목소리가 뒤집히기 쉽다.','기어 바꾸는 순간의 덜컹.'],
+ ['가성','성대가 아주 얇게, 덜 붙은 채 떠는 소리. 가볍고 힘이 없다.','줄을 살짝만 튕긴 소리.'],
+ ['반음 · 센트(¢)','피아노 건반 한 칸이 반음. 반음을 100으로 나눈 게 센트. ±15¢ 안이면 귀로는 거의 정확하게 들린다.','자의 cm와 mm.'],
+ ['편한 음역','힘 안 들이고 낼 수 있는 음 범위. 전체 음역의 가운데 60% 정도.','오래 걸어도 안 지치는 속도.'],
+ ['최대발성지속시간 (MPT)','숨 한 번에 "아—"를 최대한 길게 내는 시간. 성인 남성 대략 25~35초, 여성 15~25초.','한 번 주유로 가는 거리.'],
+ ['s/z 비율','"스—"(바람만)와 "즈—"(바람+성대) 길이의 비. 1.2 이하면 성대가 잘 닫히고 있다는 뜻.','타이어에 바람 새는지 보는 검사.'],
+ ['조음','혀·입술·턱·입천장이 소리를 잘라 자음·모음을 만드는 것.','찰흙(소리)을 손(혀)으로 빚는 것.'],
+ ['프로소디 · 억양','말의 높낮이·길이·세기·쉼의 흐름. 어디가 중요하고 어디서 끝나는지 알려 주는 표지판.','글의 쉼표·마침표·굵은 글씨.'],
+ ['음절/분','1분에 말하는 글자 수. 발표 280~330, 낭독·기도 220~270이 편안하다.','자동차 속도계.'],
+ ['음운 변동','글자와 실제 소리가 달라지는 규칙. 국물[궁물], 같이[가치].','악보와 실제 연주의 차이.'],
+];
+function termsHTML(){ return '<p class="lead" style="margin-top:10px">훈련법 카드에 나오는 말을 한 줄로 풀고 비유를 붙였다.</p><div class="terms">'+TERMS.map(([t,p,a])=>`<div class="term"><b>${t}</b><p>${p}</p><small>비유 · ${a}</small></div>`).join('')+'</div>'; }
+const DIAG={
+ small:{t:'목소리가 작다', part:'풍선(숨) + 상자(울림통)', cause:'성대가 약해서가 아니다. 숨이 가슴 위로 얕게 들어오고, 소리가 목 뒤에 갇혀 밖으로 안 나간다. 크게 내려고 목에 힘을 주면 울림통이 좁아져 오히려 작아진다.', rx:[['"스ㅡ" 지속음 20초','tools>volFill','연료부터: 숨 압력을 일정하게'],['허밍 → 마스크 공명','methods:voice','같은 힘으로 두 배 잘 들리는 자리'],['성량 프로젝션 3m','talk>pjStart','거리에 맞는 크기를 몸에 저장']], test:'프로젝션 3m 구간 70% 이상, 목은 편하게'},
+ mumble:{t:'발음이 뭉개진다', part:'손(혀·입술·턱)', cause:'턱이 덜 열려 모음끼리 비슷해지고, 받침이 빠지고, 규칙대로 소리 나야 할 곳(국물→[궁물])을 대충 흘려서다.', rx:[['모음 열기 드릴','pron>vwStart','턱과 입술을 끝까지 연다'],['한국어 발음 규칙 8가지','methods:korean','받침·연음·비음화를 정확히'],['명료도 테스트','pron>clBtn','어떤 소리가 가장 약한지 찾는다']], test:'명료도 테스트·받아쓰기 95% 이상'},
+ fast:{t:'말이 빠르다', part:'전달(쉼·끝맺음)', cause:'속도보다 쉼이 없는 게 문제다. 생각이 말보다 앞서 달리면 문장 끝을 닫지 않고 다음 문장으로 넘어간다.', rx:[['낭독 분석기','pron>rdStart','속도와 쉼을 숫자로 본다'],['끊어읽기 설계','talk>pmApply','쉼 자리를 미리 정한다'],['문장 끝 내리기','methods:talk','"…입니다↘"로 한 덩어리를 닫는다']], test:'말속도 280~330, 녹음에서 문장 끝이 들린다'},
+ tired:{t:'목이 쉽게 쉰다', part:'리드(성대) 보호', cause:'숨과 울림 대신 성대가 일을 다 하고 있다. 목으로 밀어서 크게, 편한 음보다 높게 말하고, 물이 모자라면 성대가 부딪히며 붓는다.', rx:[['s/z 비율로 상태 확인','tools>szS1','오늘 쉬어야 하는지 숫자로'],['립트릴·빨대 발성','methods:voice','성대를 편하게 하는 가장 안전한 훈련'],['편한 대화 음 찾기','talk>tnStep1','억지로 높게 말하는 습관 끊기']], test:'s/z 1.2 이하, 두 시간 말해도 다음 날 목소리 그대로', warn:'쉰 소리가 2주 넘게 계속되면 훈련보다 이비인후과(후두 내시경)가 먼저다.'},
+ flat:{t:'목소리가 단조롭다', part:'전달(억양)', cause:'음높이가 한 줄로 평평하다. 강조 단어에서 올라가고 문장 끝에서 내려오는 움직임이 없으면 듣는 사람은 어디가 중요한지 모른다.', rx:[['음높이 그래프로 억양 보기','tools>pitchCanvas','30초 폭 6반음 이상이 목표'],['강조 하나 설계','talk>pmApply','한 문장에 강조 단어 하나'],['억양 카드','methods:talk','같은 문장을 세 감정으로']], test:'음높이 그래프 30초 폭 6반음 이상'},
+ shaky:{t:'긴장하면 떨린다', part:'풍선(숨) + 긴장 반응', cause:'긴장하면 숨이 가슴 위로 올라가고 후두가 따라 올라간다. 그래서 목소리가 높아지고 떨린다. 마음이 아니라 숨부터 내리면 목소리가 따라 내려온다.', rx:[['면접 전 4분 루틴','home','긴 날숨 → 허밍 → 편한 음'],['대화 톤 측정','talk>tnStep1','긴장 전후 음높이 차이를 숫자로'],['면접 답변 녹음','talk>ivDraw','실전처럼 연습해 익숙하게']], test:'대화 톤 차이 ±2반음 안'},
+ pitch:{t:'노래 음정이 처진다', part:'풍선(숨) + 귀와 성대 연결', cause:'대부분 귀가 아니라 숨 문제다. 구절 끝에서 숨 받침이 빠지면 음이 내려간다. 그다음이 "듣고 바로 내는" 반응 속도.', rx:[['튜너로 3초 유지','sing>piano','눈으로 오차를 보며 맞춘다'],['5음계 · 모음 통일','sing>scKey','음 사이 거리를 몸에 저장'],['음정 게임','sing>gmStart','첫 음 잡기 반응 훈련']], test:'음정 게임 20점 이상'},
+ high:{t:'고음이 안 된다', part:'상자(목 열기) + 전환 구간', cause:'고음을 힘으로 밀어서다. 후두가 올라가고 목이 닫히면 성대가 얇아질 공간이 없다. 낮은 소리에서 높은 소리로 바뀌는 구간을 힘 빼고 지나가는 연습이 부족하다.', rx:[['립트릴 사이렌','sing>scKey','전환 구간을 매끈하게'],['후두 낮추기 · 목 열기','methods:voice','하품 직전의 목'],['음역대 테스트','sing>rgStart','2주마다 최고음을 재서 비교']], test:'음역대 최고음 +2반음, 목 안 아프게'},
 };
 const TWISTERS = ['간장 공장 공장장은 강 공장장이고, 된장 공장 공장장은 공 공장장이다.','경찰청 철창살은 외철창살이고, 검찰청 철창살은 쌍철창살이다.','내가 그린 기린 그림은 목 긴 기린 그림이고, 네가 그린 기린 그림은 목 안 긴 기린 그림이다.','저기 저 뜀틀이 내가 뛸 뜀틀인가 내가 안 뛸 뜀틀인가.','한양 양장점 옆 한영 양장점, 한영 양장점 옆 한양 양장점.','신진 샹숑 가수의 신춘 샹숑 쇼.','앞집 팥죽은 붉은 팥 풋팥죽이고, 뒷집 콩죽은 햇콩 단콩 콩죽이다.','서울특별시 특허허가과 허가과장 허과장.','청단풍잎 홍단풍잎 흑단풍잎 백단풍잎.','들의 콩깍지는 깐 콩깍지인가 안 깐 콩깍지인가.','작년에 온 솔장수는 새 솔장수이고, 금년에 온 솔장수는 헌 솔장수이다.','멍멍이네 꿀꿀이는 멍멍해도 꿀꿀하고, 꿀꿀이네 멍멍이는 꿀꿀해도 멍멍한다.'];
 const SENTENCES = ['안녕하세요, 오늘 발표를 맡은 조인서입니다. 잘 부탁드립니다.','간장 공장 공장장은 강 공장장이고, 된장 공장 공장장은 공 공장장이다.','국물이 뜨거우니 천천히 드시고, 꽃병은 창가에 두세요.','핵심은 세 가지입니다. 첫째 준비, 둘째 연습, 셋째 기록입니다.','여호와는 나의 목자시니 내게 부족함이 없으리로다.','여덟 시 정각에 역 앞에서 만나 함께 걸어가자.'];
@@ -677,7 +752,7 @@ let db=null, docRef=null, wT=null, applying=false;
 function persist(){ S.updatedAt=Date.now(); try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} if(docRef&&!applying){ clearTimeout(wT); wT=setTimeout(async()=>{ try{ await docRef.set(JSON.parse(JSON.stringify(S))); $('syncMsg').textContent='클라우드에 동기화됨'; }catch(e){ $('syncMsg').textContent='이 기기에 저장됨 (동기화 실패)'; } },600);} }
 (async()=>{ try{ db=await (window.claude?.use?.('db')??Promise.resolve(null)); if(!db) return; docRef=db.doc('state/main'); const s=await docRef.get(); if(s.exists){ const r=s.data(); if((r.updatedAt||0)>(S.updatedAt||0)){ applying=true; S=Object.assign(S,r); try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} renderAll(); applying=false; } else if((S.updatedAt||0)>(r.updatedAt||0)) persist(); } else persist(); $('syncMsg').textContent='클라우드에 동기화됨'; docRef.onSnapshot(sn=>{ if(!sn.exists||sn.metadata.hasPendingWrites) return; const r=sn.data(); if((r.updatedAt||0)>(S.updatedAt||0)){ applying=true; S=Object.assign(S,r); renderAll(); applying=false; } },()=>{}); }catch(e){} })();
 function ensureS(){ ['proj','sz','iv'].forEach(k=>{ if(!Array.isArray(S[k])) S[k]=[]; }); S.care=S.care||{}; }
-function renderAll(){ ensureS(); try{ syncVolUI(); setMaster(); }catch(e){} renderLog(); renderChallenge(); renderScript(); applyTheme(); }
+function renderAll(){ ensureS(); try{ syncVolUI(); setMaster(); }catch(e){} try{ renderDx(); }catch(e){} renderLog(); renderChallenge(); renderScript(); applyTheme(); }
 
 // theme
 function applyTheme(){ document.documentElement.setAttribute('data-theme', S.theme||'dark'); document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.th===(S.theme||'dark'))); }
@@ -760,8 +835,15 @@ $('chDone').onclick=()=>{ const c=chToday(); if(!c) return; c.done=true; persist
 function autoChallenge(id){ const c=chToday(); if(c&&c.id===id&&!c.done){ c.done=true; persist(); renderChallenge(); Tone.chime(); } }
 renderChallenge();
 
+// ---------- diagnosis ----------
+function renderDx(){ const k=S.dx; $('dxList').innerHTML=Object.entries(DIAG).map(([id,d])=>`<button data-dx="${id}" class="${k===id?'on':''}">${d.t}</button>`).join(''); if(!k||!DIAG[k]){ $('dxOut').innerHTML=''; return; } const d=DIAG[k]; $('dxOut').innerHTML=`<div class="rx"><div class="rxp"><b>원인 부품</b>${d.part}</div><p>${d.cause}</p><div class="rxl">${d.rx.map((r,i)=>`<button class="rxi" data-go="${r[1]}"><span class="n">${i+1}</span><span><b>${r[0]}</b><small>${r[2]}</small></span><span class="go">→</span></button>`).join('')}</div><div class="rxt"><b>2주 뒤 확인</b>${d.test}</div>${d.warn?`<div class="rxw">${d.warn}</div>`:''}</div>`; }
+function goTo(dest){ const m=dest.match(/^(\w+)(?::(\w+))?(?:>(\w+))?$/); if(!m) return; showTab(m[1]); if(m[2]){ const b=document.querySelector('#mSeg [data-m="'+m[2]+'"]'); if(b) b.click(); } if(m[3]){ setTimeout(()=>{ const el=$(m[3]); if(el) (el.closest('.rack')||el).scrollIntoView({behavior:'smooth',block:'start'}); },60); } }
+$('dxList').onclick=e=>{ const b=e.target.closest('[data-dx]'); if(!b) return; S.dx=S.dx===b.dataset.dx?'':b.dataset.dx; persist(); renderDx(); };
+$('dxOut').onclick=e=>{ const b=e.target.closest('[data-go]'); if(b) goTo(b.dataset.go); };
+renderDx();
+
 // ---------- methods ----------
-function renderMethods(k){ $('methods').innerHTML=METHODS[k].map((m,i)=>`<div class="method"><h3>${i+1}. ${m.t}</h3><div class="one">${m.one}</div><div class="mh">이렇게 한다</div><ol>${m.how.map(h=>'<li>'+h+'</li>').join('')}</ol><div class="easy"><b>쉽게 말하면</b>${m.easy}</div><details class="more"><summary>더 정확히 · 원리</summary><div class="why"><b>WHY</b>${m.why}</div></details><div class="two"><div class="sign"><b>잘 되고 있다는 신호</b>${m.sign}</div><div class="miss"><b>흔한 실수</b>${m.miss}</div></div><div class="tool">함께 쓰는 도구 · ${m.tool}</div></div>`).join(''); }
+function renderMethods(k){ if(k==='terms'){ $('methods').innerHTML=termsHTML(); return; } $('methods').innerHTML=METHODS[k].map((m,i)=>`<div class="method"><h3>${i+1}. ${m.t}</h3><div class="one">${m.one}</div><div class="mh">이렇게 한다</div><ol>${m.how.map(h=>'<li>'+h+'</li>').join('')}</ol><div class="easy"><b>쉽게 말하면</b>${m.easy}</div><details class="more"><summary>더 정확히 · 원리</summary><div class="why"><b>WHY</b>${m.why}</div></details><div class="two"><div class="sign"><b>잘 되고 있다는 신호</b>${m.sign}</div><div class="miss"><b>흔한 실수</b>${m.miss}</div></div><div class="tool">함께 쓰는 도구 · ${m.tool}</div></div>`).join(''); }
 seg('mSeg', d=>renderMethods(d.m)); renderMethods('basics');
 
 // ---------- piano / tuner ----------
@@ -841,6 +923,8 @@ bindRec('recBtn','recs','녹음'); bindRec('ttRec','ttRecs','잰말'); bindRec('
 let susStart=0, susBest=0, pitchHist=[];
 Mic.subs.add(({pct,f,now})=>{ $('volFill').style.width=pct+'%'; $('volNow').textContent=Math.round(pct); if(pct>=30){ if(!susStart) susStart=now; const d=(now-susStart)/1000; $('susNow').textContent=d.toFixed(1)+'s'; if(d>susBest){ susBest=d; $('susBest').textContent=d.toFixed(1)+'s'; } } else { if(susStart&&susBest>=3) logSus(susBest); susStart=0; }
   if(f>0){ pitchHist.push({t:now,f}); $('pitchNow').textContent=Math.round(f)+' Hz'; $('noteNow').textContent=noteName(f); } pitchHist=pitchHist.filter(p=>now-p.t<30000); if(pitchHist.length>5){ const fs=pitchHist.map(p=>p.f); $('pitchRange').textContent=(12*Math.log2(Math.max(...fs)/Math.min(...fs))).toFixed(1)+' 반음'; } if(document.getElementById('p-tools').classList.contains('on')) drawPitch(now); });
+let susF=[];
+Mic.subs.add(({pct,f})=>{ if(pct>=30&&f>0){ susF.push(f); if(susF.length>90) susF.shift(); if(susF.length>=20){ const med=medianF(susF); const sd=Math.sqrt(susF.reduce((a,x)=>{ const c=1200*Math.log2(x/med); return a+c*c; },0)/susF.length); const el=$('susStab'); el.textContent=Math.round(sd)+'¢'; el.style.color=sd<=15?'var(--green)':sd<=30?'':'var(--red)'; } } else if(pct<30) susF=[]; });
 function logSus(v){ const k=todayKey(); let r=S.sus.find(x=>x.d===k); if(!r){ r={d:k,v:0}; S.sus.unshift(r); } if(v>r.v){ r.v=Math.round(v*10)/10; S.sus=S.sus.slice(0,60); persist(); } if(v>=20) autoChallenge('sus20'); }
 function drawPitch(now){ const c=$('pitchCanvas'), ctx=c.getContext('2d'); const W=c.width,H=c.height; ctx.clearRect(0,0,W,H); const cs=getComputedStyle(document.documentElement); ctx.strokeStyle=cs.getPropertyValue('--line2'); ctx.lineWidth=1; [100,150,200,300,400].forEach(f=>{ const y=yOf(f,H); ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); ctx.fillStyle=cs.getPropertyValue('--faint'); ctx.font='11px IBM Plex Mono'; ctx.fillText(f+'Hz',4,y-3); }); ctx.strokeStyle=cs.getPropertyValue('--led'); ctx.lineWidth=2.5; ctx.beginPath(); let started=false,last=0; pitchHist.forEach(p=>{ const x=W-(now-p.t)/30000*W, y=yOf(p.f,H); if(!started||p.t-last>250){ ctx.moveTo(x,y); started=true; } else ctx.lineTo(x,y); last=p.t; }); ctx.stroke(); }
 function yOf(f,H){ const lo=Math.log2(65), hi=Math.log2(600); return H-(Math.log2(f)-lo)/(hi-lo)*H; }
@@ -931,6 +1015,9 @@ function renderLog(){ const days=new Set(S.days); const today=new Date(); const 
   $('scores').innerHTML=S.scores.length?S.scores.slice(0,20).map(x=>`<tr><td class="mono">${x.d.slice(5)}</td><td>${x.s}…</td><td class="mono" style="text-align:right">${x.p}%</td></tr>`).join(''):'<tr><td colspan="3" class="empty">아직 없음</td></tr>';
   $('susLog').innerHTML=S.sus.length?S.sus.slice(0,20).map(x=>`<tr><td class="mono">${x.d.slice(5)}</td><td class="mono" style="text-align:right">${x.v}s</td></tr>`).join(''):'<tr><td colspan="2" class="empty">아직 없음</td></tr>';
   try{ renderPronLog(); }catch(e){}
+  const GR=[['지속음(MPT)',S.sus,'v','s',1],['음역 폭',S.range,'span','반음',1],['음정 게임',S.game,'s','점',1],['성량 프로젝션',S.proj,'s','%',1],['받아쓰기',S.scores,'p','%',1],['s/z 비율',S.sz,'r','',-1],['면접 채점',S.iv,'s','/5',1],['말속도',S.speed,'r','',0]];
+  const grow=GR.filter(g=>Array.isArray(g[1])&&g[1].length).map(([n,a,k,u,dir])=>{ const f=a[a.length-1][k], l=a[0][k]; const d=Math.round((l-f)*10)/10; let col='var(--muted)', txt=a.length<2?'1회뿐':(d>0?'+':'')+d; if(a.length>=2&&d!==0){ if(dir===0){ const off=x=>x<280?280-x:x>330?x-330:0; col=off(l)<off(f)?'var(--green)':off(l)>off(f)?'var(--red)':'var(--muted)'; } else col=d*dir>0?'var(--green)':'var(--red)'; } return `<tr><td>${n}</td><td class="mono">${f}${u}</td><td class="mono">${l}${u}</td><td class="mono" style="text-align:right;color:${col}">${txt}</td></tr>`; });
+  $('growLog').innerHTML=grow.length?grow.join(''):'<tr><td colspan="4" class="empty">측정이 쌓이면 처음과 지금을 비교한다</td></tr>';
   if(days.has(todayKey())){ $('routineTag').textContent='오늘 완료 ✓'; $('routineTag').classList.remove('off'); } }
 
 // ================= v8 · 발음 탭 =================
