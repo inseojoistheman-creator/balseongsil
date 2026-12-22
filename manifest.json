@@ -1,1 +1,23 @@
-{"name": "또박또박 발성실", "short_name": "발성실", "start_url": "./index.html", "display": "standalone", "background_color": "#111417", "theme_color": "#111417", "icons": [{"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}]}
+{
+ "name": "또박또박 발성실",
+ "short_name": "발성실",
+ "description": "호흡, 노래, 말하기, 발음을 소리로 재고 눈으로 보면서 연습한다.",
+ "lang": "ko",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#121C19",
+ "theme_color": "#121C19",
+ "icons": [
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
